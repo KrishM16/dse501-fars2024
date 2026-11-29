@@ -48,6 +48,18 @@ Every script reads only `data/processed/fars_clean.csv` (or saved model files) a
 
 Reference levels for models: AREA = Urban, LIGHT = Daylight, VEH_GRP = 1, OCC_GRP = 0-1, COLL = No MV collision.
 
+### Hypotheses (frozen in T2 - full detail in `report/analysis_spec.md`)
+
+| H | Ha (direction) | Variables | Rows | Primary test (p into Holm) | Effect size + 95% CI | Script |
+|---|---|---|---|---|---|---|
+| H1 | Rural more often MULTI_FATAL (one-sided) | MULTI_FATAL, AREA | AREA non-missing | One-sided two-proportion z (+ chi-square) | Risk diff, RR, OR, Cramer's V | 04_h1_rural.py |
+| H2 | Night share bigger on weekends (one-sided) | NIGHT, WEEKEND; MULTI_FATAL (secondary); WEEKEND_NHTSA (sens.) | NIGHT non-missing | One-sided two-proportion z (+ chi-square WEEKEND x NIGHT) | Diff + ratio of night shares, Cramer's V; MULTI_FATAL rate in 4 groups (Wilson) | 05_h2_timing.py |
+| H3 | MULTI_FATAL rate differs by LIGHT (two-sided) | MULTI_FATAL, LIGHT, RURAL, FATALS (continuity) | LIGHT non-missing | Chi-square LIGHT x MULTI_FATAL, df 3 (plan change from proposal ANOVA) | Wilson rates, diff vs Daylight, Cramer's V, rural-adjusted OR | 06_h3_lighting.py |
+| H4 | Rural EMS time longer (one-sided) | EMS_RESP_MIN, EMS_MISSING, AREA | EMS_RESP_MIN and AREA non-missing | One-sided Welch t (+ Mann-Whitney U) | Mean diff (Welch CI), median diff (bootstrap CI, seed 501) | 07_h4_ems.py |
+| H5 | OR_RURAL > 1 after controls (one-sided) | M0-M4 variables, STATE clusters | Common complete case for M4 | Logistic, cluster-robust SE by STATE; use M3 unless M4 has lower BIC and LR p < 0.05 | Adjusted OR_RURAL, AME of RURAL | 09_logistic_model.py |
+
+Holm across the H1-H4 primary p-values, family alpha 0.05. EMS-adjusted H5 model is sensitivity only (12_ems_sensitivity.py).
+
 ## 3. Result Registry (one block per task - copy the template)
 
 ```
@@ -65,3 +77,15 @@ Limitation / failure: <one or two sentences>
 ```
 
 <!-- Registry entries go below this line -->
+
+### T2 - Analysis specification for H1-H5
+Owner: Gauri Maid | Date done: 2026-11-29 | Script: none (documentation task) | Command: n/a
+Input: README.md, outputs/logs/cleaning_summary.txt, proposal hypotheses, execution plan (M0-M4)                Output: report/analysis_spec.md, README hypothesis table
+Question / hypothesis: H1-H5 H0/Ha frozen in report/analysis_spec.md (one-sided for H1, H2, H4, H5; two-sided for H3)
+Variables + filters: per hypothesis, complete case on the variables used; final n to be logged by each analysis script
+Method + why: see spec; H3 primary changed from ANOVA on FATALS to chi-square on MULTI_FATAL (93.5% of FATALS = 1, unequal variances); ANOVA family kept for continuity only
+Assumption checks: specified per hypothesis in the spec (not yet run)
+Key result: none - no analysis run in T2
+Plain-language meaning: n/a
+Figures/tables: none
+Limitation / failure: the proposal's H2 figures (42% vs 31%) used an exploratory definition that cannot be reproduced; the frozen NIGHT/WEEKEND definitions are used instead
