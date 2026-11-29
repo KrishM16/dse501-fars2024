@@ -1,0 +1,96 @@
+Raw file: FARS2024_accident.csv
+Rows = 36297, columns = 80, total deaths = 39254
+
+--- MULTI_FATAL (1 = 2+ deaths)  formula: FATALS >= 2 ---
+0                              33954
+1                               2343
+valid n = 36297, missing n = 0
+
+--- AREA  (RUR_URB 6/8/9 -> missing) ---
+Rural                          14442
+Urban                          21527
+nan                              328
+valid n = 35969, missing n = 328
+
+--- NIGHT (HOUR 18-23 or 0-5; HOUR 99 -> missing) ---
+0.0                            16603
+1.0                            19441
+nan                              253
+valid n = 36044, missing n = 253
+
+--- WEEKEND (Sat/Sun) ---
+0                              24482
+1                              11815
+valid n = 36297, missing n = 0
+
+--- WEEKEND_NHTSA (Fri 18:00 - Mon 05:59) - sensitivity only ---
+0.0                            21328
+1.0                            14716
+nan                              253
+valid n = 36044, missing n = 253
+
+--- LIGHT (LGT_COND 6-9 -> missing) ---
+Dark-Lit                        7990
+Dark-Unlit                      9623
+Dawn/Dusk                       1590
+Daylight                       16386
+nan                              708
+valid n = 35589, missing n = 708
+
+--- VEH_GRP (VE_TOTAL) ---
+1                              19588
+2                              13634
+3+                              3075
+valid n = 36297, missing n = 0
+
+--- OCC_GRP (PERMVIT, persons in motor vehicles) ---
+0-1                            15848
+2                              10066
+3                               5124
+4-5                             3760
+6+                              1499
+valid n = 36297, missing n = 0
+
+--- NONOCC_INV (PERNOTMVIT > 0) ---
+0                              27603
+1                               8694
+valid n = 36297, missing n = 0
+
+--- COLL (MAN_COLL 98/99 -> missing) ---
+Angle                           6864
+Head-on                         3833
+No MV collision                21797
+Rear-end                        2603
+Sideswipe/Other                 1122
+nan                               78
+valid n = 36219, missing n = 78
+
+--- ROAD (FUNC_SYS 96/98/99 -> missing) ---
+Arterial                       19320
+Collector                       7020
+Interstate/Freeway              5837
+Local                           3764
+nan                              356
+valid n = 35941, missing n = 356
+
+--- WEATHER_GRP (98/99 -> missing) ---
+Clear                          27161
+Cloudy                          4469
+Fog/Other                        448
+Rain                            2477
+Snow/Sleet                       343
+nan                             1399
+valid n = 34898, missing n = 1399
+
+--- EMS_RESP_MIN (ARR - NOT, midnight wrap, > 180 min -> missing) ---
+computable n = 14762, dropped as > 180 min = 46, valid n = 14716, missing n = 21581
+        count   mean    std  min  25%   50%   75%    max
+AREA                                                    
+Rural  6515.0  12.63  10.33  0.0  7.0  10.0  16.0  145.0
+Urban  8104.0   7.39   7.33  0.0  4.0   6.0   9.0  156.0
+
+--- MULTI_FATAL rate by AREA ---
+        size   sum    mean
+AREA                      
+Rural  14442  1209  0.0837
+Urban  21527  1119  0.0520
