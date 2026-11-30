@@ -1,0 +1,5 @@
+group,n,events,pct,wilson_ci_low_pct,wilson_ci_high_pct,diff_vs_ref_pp,diff_ci_low_pp,diff_ci_high_pp,figure_title
+Weekday-Day,12106,777,6.418304972740789,5.995410746934901,6.868848988571191,,,,"Weekend fatal crashes, by day or night, more often killed 2+ people than weekday fatal crashes (7.3-7.5% vs 5.6-6.4%)"
+Weekday-Night,12222,683,5.588283423334969,5.194842854039219,6.009633037739843,-0.8300215494058204,-1.428173195536088,-0.23305000588042082,"Weekend fatal crashes, by day or night, more often killed 2+ people than weekday fatal crashes (7.3-7.5% vs 5.6-6.4%)"
+Weekend-Day,4497,327,7.271514342895263,6.548494000459238,8.067472032546979,0.853209370154473,0.0013007331652164708,1.7545351547272103,"Weekend fatal crashes, by day or night, more often killed 2+ people than weekday fatal crashes (7.3-7.5% vs 5.6-6.4%)"
+Weekend-Night,7219,544,7.53566976035462,6.949081190764401,8.167427527384373,1.1173647876138295,0.377718885729365,1.8775998844242716,"Weekend fatal crashes, by day or night, more often killed 2+ people than weekday fatal crashes (7.3-7.5% vs 5.6-6.4%)"
