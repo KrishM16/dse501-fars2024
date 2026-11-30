@@ -1,0 +1,5 @@
+hypothesis,test,n,statistic,df,p_value,p_one_sided,effect_name,effect,ci_low,ci_high,decision_alpha05
+H1,"Two-proportion z-test, pooled SE, one-sided Rural > Urban (primary)",35969,11.990958546034694,,3.962925162212262e-33,1.981462581106131e-33,risk difference Rural - Urban (Newcombe CI),0.03173293414253024,0.02637557548236277,0.03718759485773576,reject H0
+H1,"Pearson chi-square, no continuity correction (companion)",35969,143.78308685272236,1.0,3.9629251622124536e-33,,Cramer's V,0.06322512834994733,,,reject H0
+H1,Effect size: risk ratio Rural / Urban (log CI),35969,,,,,risk ratio Rural / Urban,1.6104690556624204,1.4888475044173868,1.7420256752629175,n/a
+H1,Effect size: odds ratio Rural / Urban (Woolf logit CI),35969,,,,,odds ratio Rural / Urban,1.6662430364903407,1.5316967339930192,1.8126080672737168,n/a

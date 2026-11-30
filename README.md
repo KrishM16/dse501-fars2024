@@ -89,3 +89,15 @@ Key result: none - no analysis run in T2
 Plain-language meaning: n/a
 Figures/tables: none
 Limitation / failure: the proposal's H2 figures (42% vs 31%) used an exploratory definition that cannot be reproduced; the frozen NIGHT/WEEKEND definitions are used instead
+
+### T5 - H1 Rural vs urban multiple-fatality crashes
+Owner: Gauri Maid | Date done: 2026-11-29 | Script: src/04_h1_rural.py | Command: python src/04_h1_rural.py
+Input: data/processed/fars_clean.csv (+ outputs/logs/cleaning_summary.txt for validation only)                Output: outputs/tables/h1_rural_urban_table.csv, outputs/tables/h1_by_vehicles_occupants.csv, outputs/tables/h1_result.csv, outputs/figures/h1_rural_urban_ci.png (+ .csv), outputs/logs/h1_rural_log.txt
+Question / hypothesis: H0: P(MULTI_FATAL=1 | Rural) = P(MULTI_FATAL=1 | Urban); Ha (one-sided): Rural > Urban
+Variables + filters: MULTI_FATAL, AREA (VEH_GRP, OCC_GRP descriptive only); 328 of 36,297 rows excluded (AREA missing, RUR_URB 6/8/9); final n = 35,969 (Rural 14,442, Urban 21,527)
+Method + why: one-sided two-proportion z-test, pooled SE (primary; enters Holm in T13) - binary outcome, two independent groups, directional Ha; Pearson chi-square without continuity correction as companion (proposal test); Wilson CIs per group; Newcombe CI for risk difference; log CI for RR; Woolf CI for OR
+Assumption checks: ST_CASE unique PASS; MULTI_FATAL only 0/1 PASS; AREA only Rural/Urban PASS; all expected counts > 5 PASS (min 934.72); z^2 = chi-square PASS; observed direction matches Ha PASS; n and events match T1 cleaning_summary.txt PASS
+Key result: n = 35,969; Rural 8.37% [7.93, 8.83] vs Urban 5.20% [4.91, 5.50]; risk difference = 3.17 pp, 95% CI [2.64, 3.72]; RR = 1.61 [1.49, 1.74]; OR = 1.67 [1.53, 1.81]; z = 11.99, one-sided p = 1.98e-33 (primary); chi-square(1) = 143.78, p = 3.96e-33; Cramer's V = 0.063; decision at alpha 0.05 (before Holm): reject H0
+Plain-language meaning: among fatal crashes, rural crashes were about 1.6 times as likely as urban crashes to kill 2 or more people (association, not causation)
+Figures/tables: h1_rural_urban_ci.png - "Rural fatal crashes killed 2 or more people more often than urban fatal crashes (8.4% vs 5.2%)"; h1_by_vehicles_occupants.csv - descriptive strata (rural rate higher in every VEH_GRP and in OCC_GRP 2 to 6+; reversed in OCC_GRP 0-1: Rural 0.24% vs Urban 0.55%)
+Limitation / failure: unadjusted comparison; FARS has only fatal crashes and no exposure denominator, so this is severity given a fatal crash, not risk per mile; state clustering ignored in this bivariate test (addressed in H5)

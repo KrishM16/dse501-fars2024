@@ -1,0 +1,3 @@
+area,n,multi_fatal_events,multi_fatal_pct,wilson_ci_low_pct,wilson_ci_high_pct,figure_title
+Rural,14442,1209,8.37141670128791,7.930711783220483,8.834261484168572,Rural fatal crashes killed 2 or more people more often than urban fatal crashes (8.4% vs 5.2%)
+Urban,21527,1119,5.198123287034886,4.909492134627151,5.502741233531635,Rural fatal crashes killed 2 or more people more often than urban fatal crashes (8.4% vs 5.2%)
