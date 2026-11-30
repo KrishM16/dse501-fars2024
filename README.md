@@ -90,6 +90,19 @@ Plain-language meaning: n/a
 Figures/tables: none
 Limitation / failure: the proposal's H2 figures (42% vs 31%) used an exploratory definition that cannot be reproduced; the frozen NIGHT/WEEKEND definitions are used instead
 
+feature/t9-h2-weekend-nights
+### T9 - H2 Weekend nights
+Owner: Gauri Maid | Date done: 2026-11-29 | Script: src/05_h2_timing.py | Command: python src/05_h2_timing.py
+Input: data/processed/fars_clean.csv (+ outputs/logs/cleaning_summary.txt for validation only)                Output: outputs/tables/h2_result.csv, outputs/tables/h2_tables.csv, outputs/tables/h2_day_night_counts.csv, outputs/figures/h2_hour_profile.png (+ .csv), outputs/figures/h2_severity_by_timegroup.png (+ .csv), outputs/logs/h2_timing_log.txt
+Question / hypothesis: H0: P(NIGHT=1 | WEEKEND=1) = P(NIGHT=1 | WEEKEND=0); Ha (one-sided): weekend night share > weekday night share
+Variables + filters: NIGHT (HOUR_C 18-23 or 0-5), WEEKEND (Sat/Sun), MULTI_FATAL (secondary), WEEKEND_NHTSA (sensitivity only); 253 of 36,297 rows excluded (HOUR 99 -> NIGHT missing); final n = 36,044 (Weekend 11,716, Weekday 24,328)
+Method + why: one-sided pooled two-proportion z-test (primary; enters Holm in T13) - two binary variables, directional Ha; Pearson chi-square WEEKEND x NIGHT without continuity correction (companion); Wilson CIs, Newcombe CI for difference, log CI for ratio; secondary TIME_GROUP (4) x MULTI_FATAL chi-square with Newcombe differences vs Weekday-Day (not in Holm); sensitivity with WEEKEND_NHTSA
+Assumption checks: ST_CASE unique PASS; NIGHT/WEEKEND/MULTI_FATAL only 0/1 PASS; HOUR_C valid 0-23 PASS; NIGHT equals HOUR_C rule PASS; WEEKEND_NHTSA equals Fri 18:00-Mon 05:59 rule PASS; counts match T1 cleaning_summary.txt PASS; expected counts > 5 in all tables PASS (min 5396.76 primary, 290.83 secondary); z^2 = chi-square PASS; direction matches Ha PASS
+Key result: n = 36,044; night share Weekend 61.62% [60.73, 62.49] vs Weekday 50.24% [49.61, 50.87]; difference = 11.38 pp, 95% CI [10.29, 12.46]; ratio = 1.23 [1.20, 1.25]; z = 20.30, one-sided p = 6.53e-92 (primary); chi-square(1) = 412.06, p = 1.31e-91; Cramer's V = 0.107; decision at alpha 0.05 (before Holm): reject H0. Secondary MULTI_FATAL %: Weekday-Day 6.42 [6.00, 6.87], Weekday-Night 5.59 [5.19, 6.01], Weekend-Day 7.27 [6.55, 8.07], Weekend-Night 7.54 [6.95, 8.17]; chi-square(3) = 34.09, p = 1.90e-07, V = 0.031. Sensitivity (WEEKEND_NHTSA): 69.44% vs 43.24%, difference 26.20 pp [25.20, 27.20], ratio 1.61 [1.58, 1.64], z = 49.05, p < 1e-300, chi-square(1) = 2406.32, V = 0.258 - same direction
+Plain-language meaning: weekend fatal crashes were more concentrated in night hours than weekday fatal crashes (association, not causation; not a per-mile risk)
+Figures/tables: h2_hour_profile.png - "Night hours (6 pm-6 am) held a larger share of weekend fatal crashes than weekday fatal crashes (61.6% vs 50.2%)"; h2_severity_by_timegroup.png - "Weekend fatal crashes, by day or night, more often killed 2+ people than weekday fatal crashes (7.3-7.5% vs 5.6-6.4%)"
+Limitation / failure: proposal's 42% vs 31% used an exploratory definition and is not reproduced; WEEKEND_NHTSA is mechanically tied to night hours (direction check only); FARS has only fatal crashes and no exposure; Weekend-Day vs Weekday-Day difference CI lower bound is barely above 0 (0.0013 pp)
+
 ### T5 - H1 Rural vs urban multiple-fatality crashes
 Owner: Gauri Maid | Date done: 2026-11-29 | Script: src/04_h1_rural.py | Command: python src/04_h1_rural.py
 Input: data/processed/fars_clean.csv (+ outputs/logs/cleaning_summary.txt for validation only)                Output: outputs/tables/h1_rural_urban_table.csv, outputs/tables/h1_by_vehicles_occupants.csv, outputs/tables/h1_result.csv, outputs/figures/h1_rural_urban_ci.png (+ .csv), outputs/logs/h1_rural_log.txt
@@ -101,3 +114,4 @@ Key result: n = 35,969; Rural 8.37% [7.93, 8.83] vs Urban 5.20% [4.91, 5.50]; ri
 Plain-language meaning: among fatal crashes, rural crashes were about 1.6 times as likely as urban crashes to kill 2 or more people (association, not causation)
 Figures/tables: h1_rural_urban_ci.png - "Rural fatal crashes killed 2 or more people more often than urban fatal crashes (8.4% vs 5.2%)"; h1_by_vehicles_occupants.csv - descriptive strata (rural rate higher in every VEH_GRP and in OCC_GRP 2 to 6+; reversed in OCC_GRP 0-1: Rural 0.24% vs Urban 0.55%)
 Limitation / failure: unadjusted comparison; FARS has only fatal crashes and no exposure denominator, so this is severity given a fatal crash, not risk per mile; state clustering ignored in this bivariate test (addressed in H5)
+main

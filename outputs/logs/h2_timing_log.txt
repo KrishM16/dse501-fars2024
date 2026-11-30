@@ -1,0 +1,97 @@
+Input: data\processed\fars_clean.csv  rows = 36297
+Check: required columns exist                                  PASS
+Check: ST_CASE unique                                          PASS
+Check: WEEKEND only 0/1, no missing                            PASS
+Check: WEEKEND == DAY_WEEK in {1 (Sun), 7 (Sat)}               PASS
+Check: MULTI_FATAL only 0/1, no missing                        PASS
+Check: HOUR_C integer-valued in 0-23 when present              PASS
+Check: HOUR_C missing exactly when HOUR not in 0-23            PASS
+Check: NIGHT missing exactly when HOUR_C missing               PASS
+Check: NIGHT only 0/1 after removing missing                   PASS
+Check: NIGHT == (HOUR_C 18-23 or 0-5) for every row            PASS
+Check: WEEKEND_NHTSA non-missing and 0/1 on analysis rows      PASS
+Check: WEEKEND_NHTSA == Fri 18:00 - Mon 05:59 for every row    PASS
+Rows total = 36297, excluded (HOUR 99 -> NIGHT missing) = 253, final n = 36044
+
+--- Validation against outputs/logs/cleaning_summary.txt (T1) ---
+NIGHT valid n            T1 =  36044  T9 =  36044  MATCH
+NIGHT missing n          T1 =    253  T9 =    253  MATCH
+NIGHT = 1                T1 =  19441  T9 =  19441  MATCH
+NIGHT = 0                T1 =  16603  T9 =  16603  MATCH
+WEEKEND = 1 (all rows)   T1 =  11815  T9 =  11815  MATCH
+WEEKEND = 0 (all rows)   T1 =  24482  T9 =  24482  MATCH
+WEEKEND_NHTSA = 1        T1 =  14716  T9 =  14716  MATCH
+WEEKEND_NHTSA = 0        T1 =  21328  T9 =  21328  MATCH
+
+================ PART A - PRIMARY (WEEKEND = Sat/Sun) ================
+
+--- Primary: WEEKEND x NIGHT ---
+  group     n  events     pct  wilson_ci_low_pct  wilson_ci_high_pct  expected_events  expected_non_events  diff_vs_ref_pp  diff_ci_low_pp  diff_ci_high_pp
+Weekend 11716    7219 61.6166            60.7323             62.4932        6319.2419            5396.7581             NaN             NaN              NaN
+Weekday 24328   12222 50.2384            49.6101             50.8666       13121.7581           11206.2419             NaN             NaN              NaN
+Expected counts: [[6319.24, 5396.76], [13121.76, 11206.24]]  min = 5396.76
+Night share difference (Weekend - Weekday) = 0.11378  Newcombe 95% CI [0.10293, 0.12457]
+Night share ratio (Weekend / Weekday)      = 1.2265  log 95% CI [1.2034, 1.2500]
+Two-proportion z (pooled), Ha Weekend > Weekday: z = 20.2992, p one-sided = 6.530e-92
+Pearson chi-square (no continuity correction): chi2 = 412.0591, df = 1, p = 1.306e-91
+Cramer's V = 0.1069
+Check: Primary: WEEKEND x NIGHT: all expected counts > 5       PASS
+Check: Primary: WEEKEND x NIGHT: z^2 equals chi-square         PASS
+Observed direction matches Ha (Weekend > Weekday): YES
+
+================ PART B - SECONDARY (TIME_GROUP x MULTI_FATAL, not in Holm) ================
+        group     n  events    pct  wilson_ci_low_pct  wilson_ci_high_pct  expected_events  expected_non_events  diff_vs_ref_pp  diff_ci_low_pp  diff_ci_high_pp
+  Weekday-Day 12106     777 6.4183             5.9954              6.8688         782.9066           11323.0934             NaN             NaN              NaN
+Weekday-Night 12222     683 5.5883             5.1948              6.0096         790.4084           11431.5916         -0.8300         -1.4282          -0.2331
+  Weekend-Day  4497     327 7.2715             6.5485              8.0675         290.8253            4206.1747          0.8532          0.0013           1.7545
+Weekend-Night  7219     544 7.5357             6.9491              8.1674         466.8596            6752.1404          1.1174          0.3777           1.8776
+Chi-square 4x2: chi2 = 34.0907, df = 3, p = 1.896e-07, Cramer's V = 0.0308, min expected = 290.83
+Check: Secondary: all expected counts > 5                      PASS
+
+================ PART C - SENSITIVITY ONLY (WEEKEND_NHTSA = Fri 18:00 - Mon 05:59) ================
+NOTE: WEEKEND_NHTSA partly incorporates night hours (Fri/Sun-to-Mon nights) into the weekend
+definition, and its 'weekend day' is only Sat/Sun 06:00-17:59. The night-share comparison is
+therefore mechanically influenced by the definition; it is used only to check direction.
+
+--- Sensitivity only: WEEKEND_NHTSA x NIGHT ---
+  group     n  events     pct  wilson_ci_low_pct  wilson_ci_high_pct  expected_events  expected_non_events  diff_vs_ref_pp  diff_ci_low_pp  diff_ci_high_pp
+Weekend 14716   10219 69.4414            68.6922             70.1805        7937.3476            6778.6524             NaN             NaN              NaN
+Weekday 21328    9222 43.2389            42.5753             43.9050       11503.6524            9824.3476             NaN             NaN              NaN
+Expected counts: [[7937.35, 6778.65], [11503.65, 9824.35]]  min = 6778.65
+Night share difference (Weekend - Weekday) = 0.26202  Newcombe 95% CI [0.25200, 0.27196]
+Night share ratio (Weekend / Weekday)      = 1.6060  log 95% CI [1.5762, 1.6364]
+Two-proportion z (pooled), Ha Weekend > Weekday: z = 49.0542, p one-sided = 0.000e+00
+  p underflows double precision; log10(p one-sided) = -524.6, i.e. p < 1e-300 (saved as 0 in CSV)
+Pearson chi-square (no continuity correction): chi2 = 2406.3170, df = 1, p = 0.000e+00
+Cramer's V = 0.2584
+Check: Sensitivity only: WEEKEND_NHTSA x NIGHT: all expected counts > 5 PASS
+Check: Sensitivity only: WEEKEND_NHTSA x NIGHT: z^2 equals chi-square PASS
+Observed direction matches Ha (Weekend > Weekday): YES
+Direction consistent with primary: YES
+
+================ PART D - DAY_WEEK x NIGHT diagnostic ================
+ DAY_WEEK DAY_WEEKNAME  WEEKEND_primary  day_0600_1759  night_1800_0559  night_0000_0559  night_1800_2359  hour_unknown  night_share_pct_known_hour
+        1       Sunday                1           2145             3407             1768             1639            45                       61.37
+        2       Monday                0           2415             2320              903             1417            31                       49.00
+        3      Tuesday                0           2318             2196              696             1500            29                       48.65
+        4    Wednesday                0           2464             2264              709             1555            25                       47.88
+        5     Thursday                0           2383             2414              821             1593            35                       50.32
+        6       Friday                0           2526             3028              931             2097            34                       54.52
+        7     Saturday                1           2352             3812             1536             2276            54                       61.84
+Note: NIGHT is a clock-hour flag on the calendar day of the crash. Saturday 00:00-05:59 (Friday-night
+continuation) counts as Weekend-Night; Monday 00:00-05:59 counts as Weekday-Night; Friday 18:00-23:59
+counts as Weekday-Night in the primary analysis.
+
+Figure 1 title: Night hours (6 pm-6 am) held a larger share of weekend fatal crashes than weekday fatal crashes (61.6% vs 50.2%)
+Figure 2 title: Weekend fatal crashes, by day or night, more often killed 2+ people than weekday fatal crashes (7.3-7.5% vs 5.6-6.4%)
+
+--- Output files ---
+outputs\tables\h2_result.csv  exists = True
+outputs\tables\h2_tables.csv  exists = True
+outputs\tables\h2_day_night_counts.csv  exists = True
+outputs\figures\h2_hour_profile.png  exists = True
+outputs\figures\h2_hour_profile.csv  exists = True
+outputs\figures\h2_severity_by_timegroup.png  exists = True
+outputs\figures\h2_severity_by_timegroup.csv  exists = True
+Check: all output files exist                                  PASS
+outputs\logs\h2_timing_log.txt

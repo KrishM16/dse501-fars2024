@@ -1,0 +1,11 @@
+hypothesis,test,n,statistic,df,p_value,p_one_sided,effect_name,effect,ci_low,ci_high,decision_alpha05
+H2,"Two-proportion z-test, pooled SE, one-sided Weekend > Weekday night share (primary)",36044,20.299238892096064,,1.3059185102661357e-91,6.529592551330678e-92,night share difference Weekend - Weekday (Newcombe CI),0.11378184275468672,0.10293483549744231,0.12456729761197041,reject H0
+H2,"Pearson chi-square WEEKEND x NIGHT, no continuity correction (companion)",36044,412.0590995983855,1.0,1.305918510266129e-91,,Cramer's V,0.10692106208211735,,,reject H0
+H2,Effect size: night share ratio Weekend / Weekday (log CI),36044,,,,,night share ratio Weekend / Weekday,1.2264837727488151,1.2034115134393968,1.2499983821136351,n/a
+H2,Pearson chi-square TIME_GROUP (4) x MULTI_FATAL (secondary),36044,34.09068031462497,3.0,1.8957527825304636e-07,,Cramer's V,0.030753981129364706,,,reject H0
+H2,"Rate difference Weekday-Night - Weekday-Day, Newcombe CI (secondary)",24328,,,,,MULTI_FATAL rate difference Weekday-Night - Weekday-Day,-0.008300215494058204,-0.01428173195536088,-0.002330500058804208,n/a
+H2,"Rate difference Weekend-Day - Weekday-Day, Newcombe CI (secondary)",16603,,,,,MULTI_FATAL rate difference Weekend-Day - Weekday-Day,0.00853209370154473,1.3007331652164708e-05,0.017545351547272103,n/a
+H2,"Rate difference Weekend-Night - Weekday-Day, Newcombe CI (secondary)",19325,,,,,MULTI_FATAL rate difference Weekend-Night - Weekday-Day,0.011173647876138296,0.00377718885729365,0.018775998844242716,n/a
+H2,"Two-proportion z-test, pooled SE, one-sided Weekend > Weekday night share (sensitivity only)",36044,49.05422500101197,,0.0,0.0,night share difference Weekend - Weekday (Newcombe CI),0.26202489566398124,0.2520000017804143,0.271957892354599,reject H0
+H2,"Pearson chi-square WEEKEND_NHTSA x NIGHT, no continuity correction (sensitivity only)",36044,2406.3169904499073,1.0,0.0,,Cramer's V,0.2583806153818691,,,reject H0
+H2,Effect size: night share ratio Weekend / Weekday (log CI) (sensitivity only),36044,,,,,night share ratio Weekend / Weekday,1.605992948896269,1.5761715695503968,1.6363785527740833,n/a
