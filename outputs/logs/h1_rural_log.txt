@@ -1,0 +1,59 @@
+Input: data\processed\fars_clean.csv  rows = 36297
+Check: ST_CASE unique ............................ PASS
+Check: MULTI_FATAL only 0/1, no missing ........... PASS
+Check: AREA only Rural/Urban after exclusion ...... PASS
+Check: AREA consistent with RURAL ................. PASS
+Rows total = 36297, excluded (AREA missing; RUR_URB 6/8/9) = 328, final n = 35969
+
+--- AREA x MULTI_FATAL ---
+ area     n  multi_fatal_events  single_fatal  multi_fatal_pct  wilson_ci_low_pct  wilson_ci_high_pct  expected_multi_fatal  expected_single_fatal
+Rural 14442                1209         13233           8.3714             7.9307              8.8343              934.7209             13507.2791
+Urban 21527                1119         20408           5.1981             4.9095              5.5027             1393.2791             20133.7209
+
+--- Validation against outputs/logs/cleaning_summary.txt (T1) ---
+Rural: T1 n=14442 events=1209 rate=0.0837 | T5 n=14442 events=1209 rate=0.0837 -> MATCH
+Urban: T1 n=21527 events=1119 rate=0.0520 | T5 n=21527 events=1119 rate=0.0520 -> MATCH
+Excluded rows: T1 328 | T5 328 -> MATCH
+
+--- Tests ---
+Pearson chi-square (no continuity correction): chi2 = 143.7831, df = 1, p (two-sided) = 3.963e-33
+Expected counts: [[934.72, 13507.28], [1393.28, 20133.72]]  min = 934.72  all > 5: PASS
+Two-proportion z (pooled), Ha Rural > Urban: z = 11.9910, p one-sided = 1.981e-33
+Check z^2 == chi2: 143.7831 vs 143.7831 -> PASS
+Check observed direction matches Ha (Rural > Urban): PASS
+
+--- Effect sizes ---
+Risk difference = 0.03173  Newcombe 95% CI [0.02638, 0.03719]
+Risk ratio      = 1.6105  log 95% CI      [1.4888, 1.7420]
+Odds ratio      = 1.6662  Woolf 95% CI    [1.5317, 1.8126]
+Cramer's V      = 0.0632
+
+--- Descriptive: Rural vs Urban within VEH_GRP and OCC_GRP (not adjusted) ---
+stratum_var stratum  area     n  multi_fatal_events  multi_fatal_pct  wilson_ci_low_pct  wilson_ci_high_pct
+    VEH_GRP       1 Rural  7955                 325            4.085              3.672               4.543
+    VEH_GRP       1 Urban 11370                 306            2.691              2.409               3.005
+    VEH_GRP       2 Rural  5534                 707           12.776             11.922              13.681
+    VEH_GRP       2 Urban  8044                 587            7.297              6.749               7.886
+    VEH_GRP      3+ Rural   953                 177           18.573             16.232              21.166
+    VEH_GRP      3+ Urban  2113                 226           10.696              9.449              12.086
+    OCC_GRP     0-1 Rural  6168                  15            0.243              0.147               0.401
+    OCC_GRP     0-1 Urban  9483                  52            0.548              0.418               0.718
+    OCC_GRP       2 Rural  4126                 322            7.804              7.024               8.662
+    OCC_GRP       2 Urban  5861                 271            4.624              4.115               5.192
+    OCC_GRP       3 Rural  2032                 331           16.289             14.748              17.958
+    OCC_GRP       3 Urban  3064                 287            9.367              8.385              10.450
+    OCC_GRP     4-5 Rural  1518                 348           22.925             20.880              25.106
+    OCC_GRP     4-5 Urban  2223                 325           14.620             13.212              16.150
+    OCC_GRP      6+ Rural   598                 193           32.274             28.650              36.124
+    OCC_GRP      6+ Urban   896                 184           20.536             18.019              23.304
+Strata with fewer than 10 events: []
+
+Figure title: Rural fatal crashes killed 2 or more people more often than urban fatal crashes (8.4% vs 5.2%)
+
+--- Output files ---
+outputs\tables\h1_rural_urban_table.csv  exists = True
+outputs\tables\h1_by_vehicles_occupants.csv  exists = True
+outputs\tables\h1_result.csv  exists = True
+outputs\figures\h1_rural_urban_ci.png  exists = True
+outputs\figures\h1_rural_urban_ci.csv  exists = True
+outputs\logs\h1_rural_log.txt
