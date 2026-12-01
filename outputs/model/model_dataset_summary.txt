@@ -1,0 +1,68 @@
+Input: data/processed/fars_clean.csv  rows = 36297
+
+--- Complete-case exclusion steps (in order) ---
+step                          rows removed   rows left
+start                                            36297
+drop missing AREA                      328       35969
+drop missing LIGHT                     672       35297
+drop missing NIGHT                     174       35123
+drop missing WEEKEND                     0       35123
+drop missing VEH_GRP                     0       35123
+drop missing OCC_GRP                     0       35123
+drop missing NONOCC_INV                  0       35123
+drop missing COLL                       66       35057
+
+Final model n = 35057  (removed 1240 of 36297 = 3.42%)
+MULTI_FATAL = 1: 2275 (6.49%)   MULTI_FATAL = 0: 32782
+
+Reference levels: AREA Urban (RURAL = 0), LIGHT Daylight, VEH_GRP 1, OCC_GRP 0-1, COLL No MV collision
+
+--- Events per category level in the model rows (flag < 10) ---
+RURAL      0                 n =  21007  events =  1093
+RURAL      1                 n =  14050  events =  1182
+LIGHT      Dark-Lit          n =   7905  events =   407
+LIGHT      Dark-Unlit        n =   9423  events =   651
+LIGHT      Dawn/Dusk         n =   1565  events =   103
+LIGHT      Daylight          n =  16164  events =  1114
+NIGHT      0                 n =  16264  events =  1087
+NIGHT      1                 n =  18793  events =  1188
+WEEKEND    0                 n =  23683  events =  1430
+WEEKEND    1                 n =  11374  events =   845
+VEH_GRP    1                 n =  18652  events =   601
+VEH_GRP    2                 n =  13391  events =  1277
+VEH_GRP    3+                n =   3014  events =   397
+OCC_GRP    0-1               n =  15095  events =    67
+OCC_GRP    2                 n =   9795  events =   566
+OCC_GRP    3                 n =   5001  events =   607
+OCC_GRP    4-5               n =   3684  events =   661
+OCC_GRP    6+                n =   1482  events =   374
+NONOCC_INV 0                 n =  26767  events =  2148
+NONOCC_INV 1                 n =   8290  events =   127
+COLL       Angle             n =   6789  events =   585
+COLL       Head-on           n =   3775  events =   676
+COLL       No MV collision   n =  20819  events =   744
+COLL       Rear-end          n =   2558  events =   187
+COLL       Sideswipe/Other   n =   1116  events =    83
+
+Saved outputs/model/model_data.csv  (35057 rows, 13 columns). Every model M0-M4 uses exactly these rows.
+Clusters (states) in model rows: 51
+
+--- Model fits (cluster-robust SE by STATE) ---
+M0: MULTI_FATAL ~ 1   converged = True   n = 35057
+    log-likelihood = -8421.646  AIC = 16845.29  BIC = 16853.76  McFadden R2 = 0.0000
+M1: MULTI_FATAL ~ RURAL   converged = True   n = 35057
+    log-likelihood = -8351.654  AIC = 16707.31  BIC = 16724.24  McFadden R2 = 0.0083
+
+--- Key results ---
+M0 baseline P(2+ deaths) = 0.0649  (equals the sample rate 0.0649)
+M1 rural OR = 1.674  95% CI [1.537, 1.823]  p = 2.61e-32  (cluster-robust SE = 0.0435)
+Check: M1 OR equals 2x2 odds ratio on the same rows (1.6736) -> PASS
+Check: M1 rural OR in plan's expected range (about 1.6-1.7) -> PASS
+
+--- Naive vs cluster-robust SE (M1) ---
+Intercept  naive SE = 0.03107  cluster SE = 0.04357  ratio = 1.40
+RURAL      naive SE = 0.04346  cluster SE = 0.04352  ratio = 1.00
+Ratio > 1: states differ in their baseline rate, so ignoring clustering would overstate certainty. Ratio near 1 for RURAL: the rural-urban contrast is similar across states.
+
+Saved outputs/model/coef_M0_M1.csv
+Saved outputs/model/model_comparison.csv  (T11 appends M2-M4)

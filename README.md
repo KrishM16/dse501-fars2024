@@ -115,3 +115,15 @@ Plain-language meaning: among fatal crashes, rural crashes were about 1.6 times 
 Figures/tables: h1_rural_urban_ci.png - "Rural fatal crashes killed 2 or more people more often than urban fatal crashes (8.4% vs 5.2%)"; h1_by_vehicles_occupants.csv - descriptive strata (rural rate higher in every VEH_GRP and in OCC_GRP 2 to 6+; reversed in OCC_GRP 0-1: Rural 0.24% vs Urban 0.55%)
 Limitation / failure: unadjusted comparison; FARS has only fatal crashes and no exposure denominator, so this is severity given a fatal crash, not risk per mile; state clustering ignored in this bivariate test (addressed in H5)
 main
+
+### T8 - Model dataset + baseline models (M0, M1)
+Owner: Krish | Date done: Nov 30, 2026 | Script: src/09_logistic_model.py (part 1) | Command: python src/09_logistic_model.py
+Input: data/processed/fars_clean.csv                Output: outputs/model/model_data.csv, model_dataset_summary.txt, coef_M0_M1.csv, model_comparison.csv
+Question / hypothesis: H5 setup. Build one fixed set of model rows and the baseline models. M1 asks: before any controls, how much higher are the odds of 2+ deaths in a rural fatal crash?
+Variables + filters: complete cases on AREA, LIGHT, NIGHT, WEEKEND, VEH_GRP, OCC_GRP, NONOCC_INV, COLL. Removed AREA 328, LIGHT 672, NIGHT 174, COLL 66 (total 1,240 = 3.42%). Final n = 35,057 with 2,275 multi fatal crashes (6.49%), 51 state clusters. All later models (M2-M4, T14, T15, T16) use exactly these rows.
+Method + why: logistic regression (binary outcome), statsmodels logit with cluster-robust SE by STATE (crashes in one state share laws, roads and EMS, so they are not independent). References: Urban, Daylight, VEH_GRP 1, OCC_GRP 0-1, No MV collision.
+Assumption checks: both models converged; M1 OR equals the 2x2 odds ratio on the same rows (PASS); every category level has >= 67 events (no level < 10); clustering widens the intercept SE by 40% (ratio 1.40) but leaves the RURAL SE almost unchanged (ratio 1.00).
+Key result: n = 35,057; M0 baseline P(2+ deaths) = 0.0649; M1 rural OR = 1.674, 95% CI [1.537, 1.823], z = 11.83, p = 2.6e-32. M0 AIC 16845.29, BIC 16853.76; M1 AIC 16707.31, BIC 16724.24, McFadden R2 = 0.0083.
+Plain-language meaning: before accounting for any crash characteristics, the odds that a fatal crash kills two or more people are about 1.7 times as high in rural areas as in urban areas (association, not causation).
+Figures/tables: coef_M0_M1.csv and model_comparison.csv feed the model comparison table in T11 (no figure for T8).
+Limitation / failure: unadjusted; rurality is tied to vehicles, occupants, lighting and collision type, which T11 adds. 3.42% of crashes dropped for missing predictors. FARS has fatal crashes only, so this is severity given a fatal crash, not crash risk.
