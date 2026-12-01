@@ -90,42 +90,6 @@ Plain-language meaning: n/a
 Figures/tables: none
 Limitation / failure: the proposal's H2 figures (42% vs 31%) used an exploratory definition that cannot be reproduced; the frozen NIGHT/WEEKEND definitions are used instead
 
-### T4 - Validate the cleaned data
-Owner: Rahel Abreham | Date done: 2026-11-30 | Script: src/02_validate.py | Command: python src/02_validate.py
-Input: data/raw/FARS2024_accident.csv, data/processed/fars_clean.csv                Output: outputs/logs/validation_report.txt, outputs/tables/variable_inventory.csv
-Question / hypothesis: n/a - independent audit of T1 cleaning outputs
-Variables + filters: all 19 derived columns; raw and cleaned files each contain 36,297 rows
-Method + why: independently recomputed every derived column from the raw CSV; checked expected row/death/event/area counts, codebook labels and time special codes, missingness, impossible values, and EMS notification-to-arrival times
-Assumption checks: row alignment and unique ST_CASE PASS; all derived-column row comparisons PASS; 2 midnight-crossing and 8 other valid EMS rows spot-checked; HOUR_C and EMS range checks PASS
-Key result: 54 PASS, 0 FAIL; MULTI_FATAL = 2,343; Rural = 14,442; Urban = 21,527; AREA missing = 328
-Plain-language meaning: independently recalculated clean variables match the raw FARS accident data for all audited rows.
-Figures/tables: outputs/tables/variable_inventory.csv - inventory documents each derived variable's source, recoding, role, type, unknown codes, and hypotheses
-Limitation / failure: this audit checks the provided FARS accident file and does not independently verify source-file provenance.
-
-### T6 - EDA and data problems
-Owner: Rahel Abreham | Date done: 2026-11-30 | Script: src/03_eda.py | Command: python src/03_eda.py
-Input: data/processed/fars_clean.csv                Output: outputs/tables/table1_by_area.csv, outputs/figures/eda_*.png and companion CSVs, outputs/logs/eda_findings.txt, report/sections/T6.md
-Question / hypothesis: descriptive - characterize fatal-crash severity, data quality, timing, area, lighting, occupants, and EMS response
-Variables + filters: 36,297 fatal crashes; AREA-stratified rates exclude 328 crashes with unknown AREA; hour plot excludes 253 with unknown HOUR; EMS summaries use 14,716 nonmissing response times
-Method + why: categorical percentages and median/IQR for Table 1; crash-hour shares normalized within weekday/weekend; Wilson 95% CIs for MULTI_FATAL rates; grayscale charts at 300 dpi
-Assumption checks: ST_CASE unique PASS; MULTI_FATAL matches FATALS >= 2 PASS; AREA categories valid PASS; Table 1 level percentages sum to 100%; six plots and source CSVs generated
-Key result: 93.54% had one death; MULTI_FATAL prevalence = 6.46%; EMS response missing = 59.46% overall (54.89% rural; 62.35% urban); 7 data-problem findings recorded
-Plain-language meaning: severity patterns differ across occupant, lighting, and area groups, while missingness and lack of an exposure denominator limit interpretation.
-Figures/tables: outputs/figures/eda_1_fatals_distribution.png - "93.5% of fatal crashes had exactly one death"; outputs/figures/eda_4_rate_by_occupants_area.png - "2+ death shares rose with occupants: rural 0.2-32.3%, urban 0.5-20.5%"
-Limitation / failure: EDA is descriptive and unadjusted; occupant count is mechanically tied to fatality count, and FARS fatal-crash data have no exposure denominator.
-
-### T10 - H3 Lighting and severity
-Owner: Rahel Abreham | Date done: 2026-11-30 | Script: src/06_h3_lighting.py | Command: python src/06_h3_lighting.py
-Input: data/processed/fars_clean.csv                Output: outputs/tables/h3_result.csv, outputs/tables/h3_rates.csv, outputs/figures/h3_light_by_area.png, report/sections/T10.md
-Question / hypothesis: H0: MULTI_FATAL rate is equal across LIGHT levels; Ha: at least one level differs
-Variables + filters: FATALS, MULTI_FATAL, LIGHT; 708 rows excluded for missing LIGHT; primary n = 35,589; adjusted RURAL model n = 35,297
-Method + why: primary Pearson chi-square LIGHT x MULTI_FATAL; pairwise 2x2 chi-square vs Daylight with Holm correction; ANOVA/Welch/Kruskal retained for continuity; rural-adjusted logistic LR test
-Assumption checks: 93.53% of known-LIGHT crashes had one death; median Levene F = 8.60, p = 1.06e-05; minimum primary expected count = 102.89; all expected counts > 5
-Key result: chi-square(3) = 27.04, p = 5.76e-06 (before H1-H4 Holm correction); Cramer's V = 0.0276; adjusted LIGHT LR(3) = 2.19, p = 0.535
-Plain-language meaning: lighting groups differed slightly in unadjusted severity share, but adding lighting to a rural-only logistic model did not improve fit.
-Figures/tables: outputs/figures/h3_light_by_area.png - "Rural 2+ death share was higher than urban in 4 of 4 lighting groups"; outputs/tables/h3_rates.csv contains Wilson 95% intervals.
-Limitation / failure: the primary test is unadjusted; the adjusted comparison uses only crashes with known AREA and includes state-clustered standard errors for adjusted odds ratios. FARS has no exposure denominator.
-
 feature/t9-h2-weekend-nights
 ### T9 - H2 Weekend nights
 Owner: Gauri Maid | Date done: 2026-11-29 | Script: src/05_h2_timing.py | Command: python src/05_h2_timing.py
