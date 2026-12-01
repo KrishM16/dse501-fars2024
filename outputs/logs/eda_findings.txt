@@ -1,0 +1,9 @@
+EDA findings - FARS 2024 fatal crashes
+
+- Class imbalance: 93.54% of fatal crashes had exactly one death; 2,343 (6.46%) had 2+ deaths.
+- EMS response: missing overall in 59.46% of crashes; 54.89% rural and 62.35% urban.
+- Sparse categories: FATALS >= 5 in 45 crashes; Snow/Sleet in 343; Fog/Other in 448.
+- Lighting-rural confounding: 54.77% of Dark-Unlit crashes were rural, compared with 40.15% of crashes with known AREA.
+- Occupant count is mechanically linked to fatalities: MULTI_FATAL was 0.44% for 0-1 occupants and 25.22% for 6+.
+- No exposure denominator: these are fatal crashes only; FARS does not provide vehicle-miles or traffic volume here, so counts/shares are not per-mile risk.
+- Unknown/not-reported source codes: RUR_URB 6/8/9=328; HOUR 99=253; LGT_COND 6-9=708; MAN_COLL 98/99=78; FUNC_SYS 96/98/99=356; WEATHER 98/99=1,399.
