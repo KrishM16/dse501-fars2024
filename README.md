@@ -90,6 +90,18 @@ Plain-language meaning: n/a
 Figures/tables: none
 Limitation / failure: the proposal's H2 figures (42% vs 31%) used an exploratory definition that cannot be reproduced; the frozen NIGHT/WEEKEND definitions are used instead
 
+### T4 - Validate the cleaned data
+Owner: Rahel Abreham | Date done: 2026-11-30 | Script: src/02_validate.py | Command: python src/02_validate.py
+Input: data/raw/FARS2024_accident.csv, data/processed/fars_clean.csv                Output: outputs/logs/validation_report.txt, outputs/tables/variable_inventory.csv
+Question / hypothesis: n/a - independent audit of T1 cleaning outputs
+Variables + filters: all 19 derived columns; raw and cleaned files each contain 36,297 rows
+Method + why: independently recomputed every derived column from the raw CSV; checked expected row/death/event/area counts, codebook labels and time special codes, missingness, impossible values, and EMS notification-to-arrival times
+Assumption checks: row alignment and unique ST_CASE PASS; all derived-column row comparisons PASS; 2 midnight-crossing and 8 other valid EMS rows spot-checked; HOUR_C and EMS range checks PASS
+Key result: 54 PASS, 0 FAIL; MULTI_FATAL = 2,343; Rural = 14,442; Urban = 21,527; AREA missing = 328
+Plain-language meaning: independently recalculated clean variables match the raw FARS accident data for all audited rows.
+Figures/tables: outputs/tables/variable_inventory.csv - inventory documents each derived variable's source, recoding, role, type, unknown codes, and hypotheses
+Limitation / failure: code-label comparisons use the FARS labels included in the raw CSV; mappings have not been independently cross-checked against the FARS Analytical User's Manual.
+
 feature/t9-h2-weekend-nights
 ### T9 - H2 Weekend nights
 Owner: Gauri Maid | Date done: 2026-11-29 | Script: src/05_h2_timing.py | Command: python src/05_h2_timing.py

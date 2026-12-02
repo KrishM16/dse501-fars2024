@@ -1,0 +1,124 @@
+FARS 2024 independent validation report
+
+What each script does
+- src/01_clean.py: reads the raw FARS file, creates derived analysis fields,
+  and saves data/processed/fars_clean.csv plus outputs/logs/cleaning_summary.txt.
+- src/02_validate.py: independently recalculates those fields from the raw file,
+  compares them with the cleaned file, checks counts/codes/data ranges, and writes
+  this report plus outputs/tables/variable_inventory.csv.
+- The validator does not import or run the cleaner; it applies the same frozen
+  project definitions so the cleaned output can be checked against the raw data.
+
+Raw file: data/raw/FARS2024_accident.csv
+Clean file: data/processed/fars_clean.csv
+Codebook checks use the 2024 FARS code labels carried in the raw file's NAME columns.
+Limitation: code-label comparisons do not independently verify definitions against the FARS Analytical User's Manual.
+No code from src/01_clean.py is imported or executed.
+
+[PASS] Row count: expected=36297; observed=raw=36297, cleaned=36297
+[PASS] Total deaths: expected=39254; observed=39254
+[PASS] ST_CASE unique: expected=unique in both files; observed=raw=36297, cleaned=36297
+[PASS] ST_CASE row alignment: expected=cleaned rows align with raw rows; observed=matching=True
+[PASS] Recomputed MULTI_FATAL: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count MULTI_FATAL: expected=0; observed=0
+[PASS] Recomputed RURAL: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count RURAL: expected=328; observed=328
+[PASS] Recomputed AREA: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count AREA: expected=328; observed=328
+[PASS] Recomputed HOUR_C: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count HOUR_C: expected=253; observed=253
+[PASS] Recomputed NIGHT: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count NIGHT: expected=253; observed=253
+[PASS] Recomputed WEEKEND: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count WEEKEND: expected=0; observed=0
+[PASS] Recomputed WEEKEND_NHTSA: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count WEEKEND_NHTSA: expected=253; observed=253
+[PASS] Recomputed TIME_BLOCK: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count TIME_BLOCK: expected=253; observed=253
+[PASS] Recomputed LIGHT: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count LIGHT: expected=708; observed=708
+[PASS] Recomputed VEH_GRP: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count VEH_GRP: expected=0; observed=0
+[PASS] Recomputed OCC_GRP: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count OCC_GRP: expected=0; observed=0
+[PASS] Recomputed NONOCC_INV: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count NONOCC_INV: expected=0; observed=0
+[PASS] Recomputed COLL: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count COLL: expected=78; observed=78
+[PASS] Recomputed ROAD: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count ROAD: expected=356; observed=356
+[PASS] Recomputed WEATHER_GRP: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count WEATHER_GRP: expected=1399; observed=1399
+[PASS] Recomputed EMS_RESP_MIN_RAW: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count EMS_RESP_MIN_RAW: expected=21535; observed=21535
+[PASS] Recomputed EMS_RESP_MIN: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count EMS_RESP_MIN: expected=21581; observed=21581
+[PASS] Recomputed CRASH_TO_ARR_MIN: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count CRASH_TO_ARR_MIN: expected=22170; observed=22170
+[PASS] Recomputed EMS_MISSING: expected=0 row-level mismatches; observed=0 row-level mismatches
+  Missing count EMS_MISSING: expected=0; observed=0
+[PASS] MULTI_FATAL positive count: expected=2343; observed=2343
+[PASS] AREA count Rural: expected=14442; observed=raw recode=14442, cleaned=14442
+[PASS] AREA count Urban: expected=21527; observed=raw recode=21527, cleaned=21527
+[PASS] AREA missing count: expected=328; observed=raw recode=328, cleaned=328
+
+FARS 2024 codebook/code-label checks
+[PASS] Codebook mapping RUR_URB/RUR_URBNAME: expected=all observed code-label pairs match FARS 2024 labels; observed=0 mismatched rows
+[PASS] Known code set RUR_URB: expected=[1, 2, 6, 8, 9]; observed=[1, 2, 6, 8, 9]; unmapped codes=[]
+[PASS] Codebook mapping LGT_COND/LGT_CONDNAME: expected=all observed code-label pairs match FARS 2024 labels; observed=0 mismatched rows
+[PASS] Known code set LGT_COND: expected=[1, 2, 3, 4, 5, 6, 7, 8, 9]; observed=[1, 2, 3, 4, 5, 6, 7, 8, 9]; unmapped codes=[]
+[PASS] Codebook mapping MAN_COLL/MAN_COLLNAME: expected=all observed code-label pairs match FARS 2024 labels; observed=0 mismatched rows
+[PASS] Known code set MAN_COLL: expected=[0, 1, 2, 6, 7, 8, 9, 10, 11, 98, 99]; observed=[0, 1, 2, 6, 7, 8, 9, 10, 11, 98, 99]; unmapped codes=[]
+[PASS] Codebook mapping FUNC_SYS/FUNC_SYSNAME: expected=all observed code-label pairs match FARS 2024 labels; observed=0 mismatched rows
+[PASS] Known code set FUNC_SYS: expected=[1, 2, 3, 4, 5, 6, 7, 96, 98, 99]; observed=[1, 2, 3, 4, 5, 6, 7, 96, 98, 99]; unmapped codes=[]
+[PASS] Codebook mapping WEATHER/WEATHERNAME: expected=all observed code-label pairs match FARS 2024 labels; observed=0 mismatched rows
+[PASS] Known code set WEATHER: expected=[1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 98, 99]; observed=[1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 98, 99]; unmapped codes=[]
+[PASS] Time codes and clock range HOUR: expected=valid clock range or documented special code 88/97/98/99; observed=special codes observed: ['99 (Unknown Hours)']; other out-of-range count=0
+[PASS] Time special-code labels HOUR/HOURNAME: expected=special-code labels match FARS 2024 labels; observed=0 mismatched rows
+  FARS special-code labels in HOURNAME: 99 (Unknown Hours)
+[PASS] Time codes and clock range MINUTE: expected=valid clock range or documented special code 88/97/98/99; observed=special codes observed: ['99 (Unknown Minutes)']; other out-of-range count=0
+[PASS] Time special-code labels MINUTE/MINUTENAME: expected=special-code labels match FARS 2024 labels; observed=0 mismatched rows
+  FARS special-code labels in MINUTENAME: 99 (Unknown Minutes)
+[PASS] Time codes and clock range NOT_HOUR: expected=valid clock range or documented special code 88/97/98/99; observed=special codes observed: ['88 (Not Applicable (Not Notified))', '99 (Unknown)']; other out-of-range count=0
+[PASS] Time special-code labels NOT_HOUR/NOT_HOURNAME: expected=special-code labels match FARS 2024 labels; observed=0 mismatched rows
+  FARS special-code labels in NOT_HOURNAME: 88 (Not Applicable (Not Notified)), 99 (Unknown)
+[PASS] Time codes and clock range NOT_MIN: expected=valid clock range or documented special code 88/97/98/99; observed=special codes observed: ['88 (Not Applicable (Not Notified))', '98 (Unknown if Notified)', '99 (Unknown)']; other out-of-range count=0
+[PASS] Time special-code labels NOT_MIN/NOT_MINNAME: expected=special-code labels match FARS 2024 labels; observed=0 mismatched rows
+  FARS special-code labels in NOT_MINNAME: 88 (Not Applicable (Not Notified)), 98 (Unknown if Notified), 99 (Unknown)
+[PASS] Time codes and clock range ARR_HOUR: expected=valid clock range or documented special code 88/97/98/99; observed=special codes observed: ['88 (Not Applicable)', '99 (Unknown EMS Scene Arrival Hour)']; other out-of-range count=0
+[PASS] Time special-code labels ARR_HOUR/ARR_HOURNAME: expected=special-code labels match FARS 2024 labels; observed=0 mismatched rows
+  FARS special-code labels in ARR_HOURNAME: 88 (Not Applicable), 99 (Unknown EMS Scene Arrival Hour)
+[PASS] Time codes and clock range ARR_MIN: expected=valid clock range or documented special code 88/97/98/99; observed=special codes observed: ['88 (Not Applicable)', '97 (Officially Cancelled)', '98 (Unknown if Arrived)', '99 (Unknown EMS Scene Arrival Minutes)']; other out-of-range count=0
+[PASS] Time special-code labels ARR_MIN/ARR_MINNAME: expected=special-code labels match FARS 2024 labels; observed=0 mismatched rows
+  FARS special-code labels in ARR_MINNAME: 88 (Not Applicable), 97 (Officially Cancelled), 98 (Unknown if Arrived), 99 (Unknown EMS Scene Arrival Minutes)
+
+EMS time-code counts
+HOUR: 99=253
+MINUTE: 99=253
+NOT_HOUR: 88=100, 99=19194
+NOT_MIN: 88=100, 98=2859, 99=18086
+ARR_HOUR: 88=101, 99=19686
+ARR_MIN: 88=101, 97=193, 98=2908, 99=18212
+
+EMS_RESP_MIN hand-check sample (random_state=501)
+ST_CASE=10598; NOT=01:05; ARR=01:21; crosses_midnight=False; recomputed=16; cleaned=16.0; expected_clean=16
+ST_CASE=170553; NOT=11:53; ARR=12:00; crosses_midnight=False; recomputed=7; cleaned=7.0; expected_clean=7
+ST_CASE=130194; NOT=00:58; ARR=01:05; crosses_midnight=False; recomputed=7; cleaned=7.0; expected_clean=7
+ST_CASE=550444; NOT=22:39; ARR=00:16; crosses_midnight=True; recomputed=97; cleaned=97.0; expected_clean=97
+ST_CASE=391035; NOT=20:35; ARR=20:43; crosses_midnight=False; recomputed=8; cleaned=8.0; expected_clean=8
+ST_CASE=270400; NOT=08:02; ARR=08:05; crosses_midnight=False; recomputed=3; cleaned=3.0; expected_clean=3
+ST_CASE=420174; NOT=23:47; ARR=00:23; crosses_midnight=True; recomputed=36; cleaned=36.0; expected_clean=36
+ST_CASE=170267; NOT=19:52; ARR=19:59; crosses_midnight=False; recomputed=7; cleaned=7.0; expected_clean=7
+ST_CASE=41091; NOT=22:54; ARR=23:05; crosses_midnight=False; recomputed=11; cleaned=11.0; expected_clean=11
+ST_CASE=340243; NOT=04:22; ARR=04:25; crosses_midnight=False; recomputed=3; cleaned=3.0; expected_clean=3
+Spot-check review: all 10 clock calculations and cleaned values were checked.
+[PASS] EMS hand-check sample availability: expected=2 cross-midnight and 8 other valid rows; observed=sampled 2 cross-midnight and 8 other valid rows
+[PASS] EMS hand-check sample calculations: expected=all 10 sampled values match; observed=all 10 sampled values match
+[PASS] No negative EMS response minutes: expected=all >= 0; observed=negative count=0
+[PASS] HOUR_C range: expected=all nonmissing values in 0-23; observed=invalid count=0
+[PASS] EMS_RESP_MIN upper bound: expected=all <= 180; observed=over-limit count=0
+
+Variable inventory saved: outputs/tables/variable_inventory.csv (19 derived columns)
+
+Checks: 54 PASS; 0 FAIL
+Overall: PASS
