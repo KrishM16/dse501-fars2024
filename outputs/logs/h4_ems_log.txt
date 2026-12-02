@@ -1,0 +1,28 @@
+Rows total 36,297; AREA non-missing 35,969
+
+-- Missingness --
+                       section                                        group     n  valid_n  missing_n  pct_missing  statistic  df      p_value   effect effect_name  min_expected  multi_fatal_n  rate_pct  ci_low_pct  ci_high_pct
+               missing_by_area                                        Rural 14442   6515.0     7927.0    54.888520        NaN NaN          NaN      NaN         NaN           NaN            NaN       NaN         NaN          NaN
+               missing_by_area                                        Urban 21527   8104.0    13423.0    62.354253        NaN NaN          NaN      NaN         NaN           NaN            NaN       NaN         NaN          NaN
+               missing_by_area                             All (AREA known) 35969  14619.0    21350.0    59.356668        NaN NaN          NaN      NaN         NaN           NaN            NaN       NaN         NaN          NaN
+ chi_square_EMS_MISSING_x_AREA Pearson chi-square, no continuity correction 35969      NaN        NaN          NaN 199.695649 1.0 2.433596e-45 0.074511  Cramer's V   5869.709972            NaN       NaN         NaN          NaN
+multi_fatal_rate_by_EMS_status                                  EMS present 14619      NaN        NaN          NaN        NaN NaN          NaN      NaN         NaN           NaN          997.0  6.819892    6.422493     7.239978
+multi_fatal_rate_by_EMS_status                                  EMS missing 21350      NaN        NaN          NaN        NaN NaN          NaN      NaN         NaN           NaN         1331.0  6.234192    5.917688     6.566443
+
+Test rows: Rural 6,515, Urban 8,104, total 14,619
+
+-- Descriptives --
+ AREA    n   mean     sd  median  q1   q3  skewness  min   max  pct_over_60
+Rural 6515 12.634 10.326    10.0 7.0 16.0     3.503  0.0 145.0        0.706
+Urban 8104  7.392  7.330     6.0 4.0  9.0     6.868  0.0 156.0        0.321
+
+-- Tests (h4_result.csv) --
+                                                                                                          test     n    statistic           df  p_value   p_one_sided                                   effect_name   effect   ci_low  ci_high decision_alpha05
+                                   Welch two-sample t-test, one-sided Rural > Urban (primary; mean in minutes) 14619 3.456853e+01 11361.459773      NaN 2.266329e-249 mean difference Rural - Urban (min; Welch CI) 5.241956 4.944717 5.539196        reject H0
+         Mann-Whitney U, one-sided Rural > Urban (supporting: robust to right skew; p underflows below 1e-300) 14619 3.799415e+07          NaN      NaN  0.000000e+00              rank-biserial r (Rural vs Urban) 0.439239      NaN      NaN        reject H0
+                                            Effect size: common-language P(Rural time > Urban time), ties half 14619          NaN          NaN      NaN           NaN                              P(Rural > Urban) 0.719619      NaN      NaN              n/a
+Bootstrap percentile CI, 2000 resamples within area, seed 501 (medians are whole minutes, so CI is degenerate) 14619          NaN          NaN      NaN           NaN         median difference Rural - Urban (min) 4.000000 4.000000 4.000000    CI excludes 0
+                                   Sensitivity: Welch t-test on log(EMS_RESP_MIN + 1), one-sided Rural > Urban 14619 4.269104e+01 13460.627963      NaN  0.000000e+00 difference in mean log(min + 1) Rural - Urban 0.473570 0.451827 0.495314        reject H0
+                                           Sensitivity: back-transformed ratio of geometric means of (min + 1) 14619          NaN          NaN      NaN           NaN                           ratio Rural / Urban 1.605717 1.571180 1.641014              n/a
+
+Saved tables, figure and log. Seed 501.
