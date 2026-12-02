@@ -114,6 +114,18 @@ Key result: n = 35,969; Rural 8.37% [7.93, 8.83] vs Urban 5.20% [4.91, 5.50]; ri
 Plain-language meaning: among fatal crashes, rural crashes were about 1.6 times as likely as urban crashes to kill 2 or more people (association, not causation)
 Figures/tables: h1_rural_urban_ci.png - "Rural fatal crashes killed 2 or more people more often than urban fatal crashes (8.4% vs 5.2%)"; h1_by_vehicles_occupants.csv - descriptive strata (rural rate higher in every VEH_GRP and in OCC_GRP 2 to 6+; reversed in OCC_GRP 0-1: Rural 0.24% vs Urban 0.55%)
 Limitation / failure: unadjusted comparison; FARS has only fatal crashes and no exposure denominator, so this is severity given a fatal crash, not risk per mile; state clustering ignored in this bivariate test (addressed in H5)
+
+### T6 - EDA and data problems
+Owner: Rahel Abreham | Date done: 2026-11-30 | Script: src/03_eda.py | Command: python src/03_eda.py
+Input: data/processed/fars_clean.csv                Output: outputs/tables/table1_by_area.csv, outputs/figures/eda_*.png and companion CSVs, outputs/logs/eda_findings.txt, report/sections/T6.md
+Question / hypothesis: descriptive - characterize fatal-crash severity, data quality, timing, area, lighting, occupants, and EMS response
+Variables + filters: 36,297 fatal crashes; AREA-stratified rates exclude 328 crashes with unknown AREA; hour plot excludes 253 with unknown HOUR; EMS summaries use 14,716 nonmissing response times
+Method + why: categorical percentages and median/IQR for Table 1; crash-hour shares normalized within weekday/weekend; Wilson 95% CIs for MULTI_FATAL rates; grayscale charts at 300 dpi
+Assumption checks: ST_CASE unique PASS; MULTI_FATAL matches FATALS >= 2 PASS; AREA categories valid PASS; Table 1 level percentages sum to 100%; six plots and source CSVs generated
+Key result: 93.54% had one death; MULTI_FATAL prevalence = 6.46%; EMS response missing = 59.46% overall (54.89% rural; 62.35% urban); 7 data-problem findings recorded
+Plain-language meaning: severity patterns differ across occupant, lighting, and area groups, while missingness and lack of an exposure denominator limit interpretation.
+Figures/tables: outputs/figures/eda_1_fatals_distribution.png - "93.5% of fatal crashes had exactly one death"; outputs/figures/eda_4_rate_by_occupants_area.png - "2+ death shares rose with occupants: rural 0.2-32.3%, urban 0.5-20.5%"
+Limitation / failure: EDA is descriptive and unadjusted; occupant count is mechanically tied to fatality count, and FARS fatal-crash data have no exposure denominator. The EMS boxplot uses a symlog scale so zero-minute values remain visible.
 main
 
 ### T8 - Model dataset + baseline models (M0, M1)
