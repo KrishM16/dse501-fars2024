@@ -1,0 +1,7 @@
+section,group,n,valid_n,missing_n,pct_missing,statistic,df,p_value,effect,effect_name,min_expected,multi_fatal_n,rate_pct,ci_low_pct,ci_high_pct
+missing_by_area,Rural,14442,6515.0,7927.0,54.888519595623876,,,,,,,,,,
+missing_by_area,Urban,21527,8104.0,13423.0,62.3542527988108,,,,,,,,,,
+missing_by_area,All (AREA known),35969,14619.0,21350.0,59.35666824209736,,,,,,,,,,
+chi_square_EMS_MISSING_x_AREA,"Pearson chi-square, no continuity correction",35969,,,,199.6956485627779,1.0,2.433595759757955e-45,0.07451095313013553,Cramer's V,5869.709972476299,,,,
+multi_fatal_rate_by_EMS_status,EMS present,14619,,,,,,,,,,997.0,6.819891921472057,6.422492885146429,7.23997801318619
+multi_fatal_rate_by_EMS_status,EMS missing,21350,,,,,,,,,,1331.0,6.234192037470726,5.917688057200597,6.566442556776154
