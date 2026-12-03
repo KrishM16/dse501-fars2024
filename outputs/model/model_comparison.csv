@@ -1,3 +1,6 @@
-model,formula,n,events,k_params,log_likelihood,AIC,BIC,mcfadden_r2,converged,n_clusters,cov_type
-M0,MULTI_FATAL ~ 1,35057,2275,1,-8421.646230081316,16845.292460162633,16853.75719074985,0.0,True,51,cluster (STATE)
-M1,MULTI_FATAL ~ RURAL,35057,2275,2,-8351.654143000917,16707.308286001833,16724.237747176263,0.00831097457706298,True,51,cluster (STATE)
+model,step,formula,n,events,k_params,log_likelihood,AIC,BIC,mcfadden_r2,converged,n_clusters,cov_type
+M0,intercept only (baseline),MULTI_FATAL ~ 1,35057,2275,1,-8421.646230081316,16845.292460162633,16853.75719074985,0.0,True,51,cluster (STATE)
+M1,+ rural,MULTI_FATAL ~ RURAL,35057,2275,2,-8351.654143000917,16707.308286001833,16724.237747176263,0.00831097457706298,True,51,cluster (STATE)
+M2,"+ vehicles, lighting, weekend x night, collision type","MULTI_FATAL ~ RURAL + C(VEH_GRP, Treatment('1')) + C(LIGHT, Treatment('Daylight')) + WEEKEND * NIGHT + C(COLL, Treatment('No MV collision'))",35057,2275,14,-7790.916545784503,15609.833091569006,15728.339319790026,0.07489387082493548,True,51,cluster (STATE)
+M3,"+ occupants, pedestrian/cyclist involved (people at risk)","MULTI_FATAL ~ RURAL + C(VEH_GRP, Treatment('1')) + C(LIGHT, Treatment('Daylight')) + WEEKEND * NIGHT + C(COLL, Treatment('No MV collision')) + C(OCC_GRP, Treatment('0-1')) + NONOCC_INV",35057,2275,19,-6713.9950213137945,13465.990042627589,13626.819923784687,0.20276928793070137,True,51,cluster (STATE)
+M4,+ rural x lighting interaction,"MULTI_FATAL ~ RURAL + C(VEH_GRP, Treatment('1')) + C(LIGHT, Treatment('Daylight')) + WEEKEND * NIGHT + C(COLL, Treatment('No MV collision')) + C(OCC_GRP, Treatment('0-1')) + NONOCC_INV + RURAL:C(LIGHT, Treatment('Daylight'))",35057,2275,22,-6705.367586248278,13454.735172496556,13640.9592454153,0.20379372363236326,True,51,cluster (STATE)

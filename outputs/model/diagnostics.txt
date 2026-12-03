@@ -1,0 +1,62 @@
+T11 diagnostics
+============================================================
+
+Convergence:
+  M0: converged = True
+  M1: converged = True
+  M2: converged = True
+  M3: converged = True
+  M4: converged = True
+
+Generalized VIF for M3 (VIF_equiv = GVIF^(1/(2df)) squared; flag >= 5).
+WEEKEND, NIGHT and WEEKEND:NIGHT are expected to be correlated by construction.
+  Vehicles                           df = 2  GVIF =   6.480  VIF_equiv =  2.546
+  Lighting                           df = 3  GVIF =   3.326  VIF_equiv =  1.493
+  Collision type                     df = 4  GVIF =   5.376  VIF_equiv =  1.523
+  Occupants                          df = 4  GVIF =   2.873  VIF_equiv =  1.302
+  Rural (vs urban)                   df = 1  GVIF =   1.248  VIF_equiv =  1.248
+  Weekend                            df = 1  GVIF =   2.424  VIF_equiv =  2.424
+  Night                              df = 1  GVIF =   3.240  VIF_equiv =  3.240
+  Weekend x Night                    df = 1  GVIF =   3.033  VIF_equiv =  3.033
+  Pedestrian/cyclist involved        df = 1  GVIF =   1.391  VIF_equiv =  1.391
+  Max VIF_equiv excluding the weekend x night terms = 2.546
+
+Outcome events per category level (flag < 10):
+  RURAL      0                 n =  21007  events =  1093
+  RURAL      1                 n =  14050  events =  1182
+  LIGHT      Dark-Lit          n =   7905  events =   407
+  LIGHT      Dark-Unlit        n =   9423  events =   651
+  LIGHT      Dawn/Dusk         n =   1565  events =   103
+  LIGHT      Daylight          n =  16164  events =  1114
+  NIGHT      0                 n =  16264  events =  1087
+  NIGHT      1                 n =  18793  events =  1188
+  WEEKEND    0                 n =  23683  events =  1430
+  WEEKEND    1                 n =  11374  events =   845
+  VEH_GRP    1                 n =  18652  events =   601
+  VEH_GRP    2                 n =  13391  events =  1277
+  VEH_GRP    3+                n =   3014  events =   397
+  OCC_GRP    0-1               n =  15095  events =    67
+  OCC_GRP    2                 n =   9795  events =   566
+  OCC_GRP    3                 n =   5001  events =   607
+  OCC_GRP    4-5               n =   3684  events =   661
+  OCC_GRP    6+                n =   1482  events =   374
+  NONOCC_INV 0                 n =  26767  events =  2148
+  NONOCC_INV 1                 n =   8290  events =   127
+  COLL       Angle             n =   6789  events =   585
+  COLL       Head-on           n =   3775  events =   676
+  COLL       No MV collision   n =  20819  events =   744
+  COLL       Rear-end          n =   2558  events =   187
+  COLL       Sideswipe/Other   n =   1116  events =    83
+
+Odds ratios with CI ratio (high / low) > 20 (unstable estimate):
+  none
+
+Final model rule (fixed in the plan before fitting): use M3 unless M4 has lower BIC AND the M3 vs M4 LR test has p < 0.05.
+M4 BIC = 13640.96 vs M3 BIC = 13626.82 (not lower); LR p = 0.000626 (< 0.05) -> final model = M3
+
+Optional M3b = M3 + ROAD. ROAD is missing for 138 model rows, so M3b cannot use the same rows as M0-M4.
+It is fitted only as a sensitivity check on the 34919 rows with ROAD, next to M3 refitted on those same rows. It is not a candidate final model.
+ROAD VIF_equiv = 1.080; max VIF_equiv (excl. weekend x night) = 2.563
+  M3 (ROAD rows): n = 34919, rural OR = 1.422 [1.296, 1.560], BIC = 13599.88
+  M3b = M3 + ROAD: n = 34919, rural OR = 1.468 [1.339, 1.611], BIC = 13585.89
+  LR M3 vs M3b = 45.37, df = 3, p = 7.71e-10

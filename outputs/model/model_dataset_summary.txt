@@ -48,21 +48,83 @@ Saved outputs/model/model_data.csv  (35057 rows, 13 columns). Every model M0-M4 
 Clusters (states) in model rows: 51
 
 --- Model fits (cluster-robust SE by STATE) ---
-M0: MULTI_FATAL ~ 1   converged = True   n = 35057
-    log-likelihood = -8421.646  AIC = 16845.29  BIC = 16853.76  McFadden R2 = 0.0000
-M1: MULTI_FATAL ~ RURAL   converged = True   n = 35057
-    log-likelihood = -8351.654  AIC = 16707.31  BIC = 16724.24  McFadden R2 = 0.0083
+M0: k =  1  log-lik =  -8421.646  AIC =  16845.29  BIC =  16853.76  McFadden R2 = 0.0000  converged = True
+M1: k =  2  log-lik =  -8351.654  AIC =  16707.31  BIC =  16724.24  McFadden R2 = 0.0083  converged = True
+M2: k = 14  log-lik =  -7790.917  AIC =  15609.83  BIC =  15728.34  McFadden R2 = 0.0749  converged = True
+M3: k = 19  log-lik =  -6713.995  AIC =  13465.99  BIC =  13626.82  McFadden R2 = 0.2028  converged = True
+M4: k = 22  log-lik =  -6705.368  AIC =  13454.74  BIC =  13640.96  McFadden R2 = 0.2038  converged = True
 
---- Key results ---
-M0 baseline P(2+ deaths) = 0.0649  (equals the sample rate 0.0649)
-M1 rural OR = 1.674  95% CI [1.537, 1.823]  p = 2.61e-32  (cluster-robust SE = 0.0435)
-Check: M1 OR equals 2x2 odds ratio on the same rows (1.6736) -> PASS
-Check: M1 rural OR in plan's expected range (about 1.6-1.7) -> PASS
+M0 baseline P(2+ deaths) = 0.0649;  M1 rural OR = 1.674 [1.537, 1.823] (equals 2x2 OR 1.6736: PASS)
 
---- Naive vs cluster-robust SE (M1) ---
-Intercept  naive SE = 0.03107  cluster SE = 0.04357  ratio = 1.40
-RURAL      naive SE = 0.04346  cluster SE = 0.04352  ratio = 1.00
-Ratio > 1: states differ in their baseline rate, so ignoring clustering would overstate certainty. Ratio near 1 for RURAL: the rural-urban contrast is similar across states.
+--- Likelihood-ratio tests (ordinary fits, same rows) ---
+M0 vs M1: LR =    139.98, df =  1, p = 2.68e-32   dAIC =  -137.98  dBIC =  -129.52
+M1 vs M2: LR =   1121.48, df = 12, p = 1.39e-232   dAIC = -1097.48  dBIC =  -995.90
+M2 vs M3: LR =   2153.84, df =  5, p = < 1e-300   dAIC = -2143.84  dBIC = -2101.52
+M3 vs M4: LR =     17.25, df =  3, p = 0.000626   dAIC =   -11.25  dBIC =    14.14
 
-Saved outputs/model/coef_M0_M1.csv
-Saved outputs/model/model_comparison.csv  (T11 appends M2-M4)
+Final model rule (fixed in the plan before fitting): use M3 unless M4 has lower BIC AND the M3 vs M4 LR test has p < 0.05.
+M4 BIC = 13640.96 vs M3 BIC = 13626.82 (not lower); LR p = 0.000626 (< 0.05) -> final model = M3
+Saved outputs/model/final_model.pickle and outputs/model/final_model_formula.txt
+
+--- Rural OR by model (cluster-robust 95% CI) ---
+M1: 1.674 [1.537, 1.823]  + rural 
+M2: 1.620 [1.488, 1.764]  + vehicles, lighting, weekend x night, collision type 
+M3: 1.416 [1.288, 1.558]  + occupants, pedestrian/cyclist involved (people at risk) 
+M4: 1.618 [1.457, 1.797]  + rural x lighting interaction rural OR in Daylight only (interaction model)
+Excess odds explained by controls (M1 -> M3): 67.4% -> 41.6% (38% of the excess odds)
+
+Generalized VIF for M3 (VIF_equiv = GVIF^(1/(2df)) squared; flag >= 5).
+WEEKEND, NIGHT and WEEKEND:NIGHT are expected to be correlated by construction.
+  Vehicles                           df = 2  GVIF =   6.480  VIF_equiv =  2.546
+  Lighting                           df = 3  GVIF =   3.326  VIF_equiv =  1.493
+  Collision type                     df = 4  GVIF =   5.376  VIF_equiv =  1.523
+  Occupants                          df = 4  GVIF =   2.873  VIF_equiv =  1.302
+  Rural (vs urban)                   df = 1  GVIF =   1.248  VIF_equiv =  1.248
+  Weekend                            df = 1  GVIF =   2.424  VIF_equiv =  2.424
+  Night                              df = 1  GVIF =   3.240  VIF_equiv =  3.240
+  Weekend x Night                    df = 1  GVIF =   3.033  VIF_equiv =  3.033
+  Pedestrian/cyclist involved        df = 1  GVIF =   1.391  VIF_equiv =  1.391
+  Max VIF_equiv excluding the weekend x night terms = 2.546
+
+Outcome events per category level (flag < 10):
+  RURAL      0                 n =  21007  events =  1093
+  RURAL      1                 n =  14050  events =  1182
+  LIGHT      Dark-Lit          n =   7905  events =   407
+  LIGHT      Dark-Unlit        n =   9423  events =   651
+  LIGHT      Dawn/Dusk         n =   1565  events =   103
+  LIGHT      Daylight          n =  16164  events =  1114
+  NIGHT      0                 n =  16264  events =  1087
+  NIGHT      1                 n =  18793  events =  1188
+  WEEKEND    0                 n =  23683  events =  1430
+  WEEKEND    1                 n =  11374  events =   845
+  VEH_GRP    1                 n =  18652  events =   601
+  VEH_GRP    2                 n =  13391  events =  1277
+  VEH_GRP    3+                n =   3014  events =   397
+  OCC_GRP    0-1               n =  15095  events =    67
+  OCC_GRP    2                 n =   9795  events =   566
+  OCC_GRP    3                 n =   5001  events =   607
+  OCC_GRP    4-5               n =   3684  events =   661
+  OCC_GRP    6+                n =   1482  events =   374
+  NONOCC_INV 0                 n =  26767  events =  2148
+  NONOCC_INV 1                 n =   8290  events =   127
+  COLL       Angle             n =   6789  events =   585
+  COLL       Head-on           n =   3775  events =   676
+  COLL       No MV collision   n =  20819  events =   744
+  COLL       Rear-end          n =   2558  events =   187
+  COLL       Sideswipe/Other   n =   1116  events =    83
+
+Odds ratios with CI ratio (high / low) > 20 (unstable estimate):
+  none
+
+Final model rule (fixed in the plan before fitting): use M3 unless M4 has lower BIC AND the M3 vs M4 LR test has p < 0.05.
+M4 BIC = 13640.96 vs M3 BIC = 13626.82 (not lower); LR p = 0.000626 (< 0.05) -> final model = M3
+
+Optional M3b = M3 + ROAD. ROAD is missing for 138 model rows, so M3b cannot use the same rows as M0-M4.
+It is fitted only as a sensitivity check on the 34919 rows with ROAD, next to M3 refitted on those same rows. It is not a candidate final model.
+ROAD VIF_equiv = 1.080; max VIF_equiv (excl. weekend x night) = 2.563
+  M3 (ROAD rows): n = 34919, rural OR = 1.422 [1.296, 1.560], BIC = 13599.88
+  M3b = M3 + ROAD: n = 34919, rural OR = 1.468 [1.339, 1.611], BIC = 13585.89
+  LR M3 vs M3b = 45.37, df = 3, p = 7.71e-10
+
+Figure title: After adjustment, rural fatal crashes still have 1.42 times the odds of 2+ deaths; more occupants raise the odds most (6+: OR 124), and head-on is the riskiest collision type (OR 1.60)
+Saved outputs/figures/model_forest_or.png and outputs/figures/model_forest_or.csv

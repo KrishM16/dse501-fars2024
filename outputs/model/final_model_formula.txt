@@ -1,0 +1,1 @@
+MULTI_FATAL ~ RURAL + C(VEH_GRP, Treatment('1')) + C(LIGHT, Treatment('Daylight')) + WEEKEND * NIGHT + C(COLL, Treatment('No MV collision')) + C(OCC_GRP, Treatment('0-1')) + NONOCC_INV
