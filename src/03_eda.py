@@ -365,7 +365,7 @@ def make_ems_plot(df):
     samples = [data.loc[data["AREA"] == area, "EMS_RESP_MIN"] for area in AREA_ORDER]
     box = ax.boxplot(
         samples,
-        labels=AREA_ORDER,
+        tick_labels=AREA_ORDER,
         patch_artist=True,
         showfliers=False,
         medianprops={"color": "black", "linewidth": 1.5},
