@@ -1,0 +1,19 @@
+Final model formula: MULTI_FATAL ~ RURAL + C(VEH_GRP, Treatment('1')) + C(LIGHT, Treatment('Daylight')) + WEEKEND * NIGHT + C(COLL, Treatment('No MV collision')) + C(OCC_GRP, Treatment('0-1')) + NONOCC_INV
+
+Model rows (a): 35057   rows with EMS_RESP_MIN (b, c): 14325 (40.9%); missing 20732 (59.1%)
+EMS_RESP_MIN in used rows: min 0, median 7, max 156
+Rural share: all model rows 40.1%, rows with EMS 44.6%
+MULTI_FATAL rate: all model rows 6.49%, rows with EMS 6.88%
+
+--- Rural OR (cluster-robust 95% CI) ---
+(a) final model, all model rows            n =  35057  events =  2275  OR = 1.416 [1.288, 1.558]  p = 7.22e-13  converged = True
+(b) final model, rows with EMS_RESP_MIN    n =  14325  events =   985  OR = 1.427 [1.276, 1.596]  p = 4.65e-10  converged = True
+(c) model (b) + log1p(EMS_RESP_MIN)        n =  14325  events =   985  OR = 1.419 [1.263, 1.595]  p = 4.22e-09  converged = True
+
+(c) log1p(EMS_RESP_MIN): OR per 1-unit log = 1.015 [0.926, 1.112], p = 0.751
+(c) implied OR for 10 vs 5 min (log1p change 0.6061) = 1.009 [0.955, 1.066]
+
+Sample change (a -> b): rural OR 1.416 -> 1.427
+EMS adjustment (b -> c): rural OR 1.427 -> 1.419
+
+Saved outputs\model\ems_sensitivity.csv
