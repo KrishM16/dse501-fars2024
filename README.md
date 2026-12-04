@@ -200,7 +200,6 @@ Key result: chi-square(3) = 27.04, p = 5.76e-06 (before H1-H4 Holm correction); 
 Plain-language meaning: lighting groups differed slightly in unadjusted severity share, but adding lighting to a rural-only logistic model did not improve fit.
 Figures/tables: outputs/figures/h3_light_by_area.png - "Rural 2+ death share was higher than urban in 4 of 4 lighting groups"; outputs/tables/h3_rates.csv contains Wilson 95% intervals.
 Limitation / failure: the primary test is unadjusted; the adjusted comparison uses only crashes with known AREA and includes state-clustered standard errors for adjusted odds ratios. FARS has no exposure denominator.
-
 ### T15 - Model performance, calibration, and failure analysis
 Owner: Rahel Abreham | Date done: 2026-12-03 | Script: src/11_evaluation.py | Command: python src/11_evaluation.py
 Input: outputs/model/model_data.csv, outputs/model/final_model_formula.txt                Output: outputs/tables/performance.csv, performance_by_fold.csv, oof_predictions.csv, confusion_matrices.csv, failure_analysis.csv, calibration_summary.csv, calibration_deciles.csv, false_negative_profiles.csv; outputs/figures/eval_roc_pr.png, eval_calibration.png, eval_confusion.png; report/sections/T15.md
@@ -212,3 +211,15 @@ Key result: final ROC-AUC = 0.834 [0.827, 0.841], PR-AUC = 0.233 [0.221, 0.246] 
 Plain-language meaning: the final model ranks multi-fatal crashes better than M2, but predicting them requires a lower threshold and produces many false positives; the accuracy baseline alone is misleading.
 Figures/tables: eval_roc_pr.png - the T11 final model has higher out-of-fold ROC-AUC and PR-AUC than M2; eval_calibration.png - decile-level predictions track observed frequencies; eval_confusion.png - a sensitivity-oriented threshold catches substantially more multi-fatal crashes but increases false positives.
 Limitation / failure: performance is evaluated only among fatal crashes and does not estimate risk per mile or nonfatal-crash performance. Threshold and subgroup rates are descriptive; FARS lacks speed, belt-use, and vehicle-size variables that may help explain errors.
+
+### T16 - EMS response-time sensitivity for H5
+Owner: Pragya Kumari | Date done: 2026-12-03 | Script: src/12_ems_sensitivity.py | Command: python src/12_ems_sensitivity.py (needs 09_logistic_model.py run first)
+Input: outputs/model/model_data.csv, outputs/model/final_model_formula.txt, data/processed/fars_clean.csv (EMS_RESP_MIN only, merged on ST_CASE)                Output: outputs/model/ems_sensitivity.csv, outputs/logs/ems_sensitivity_log.txt, report/sections/T16.md
+Question / hypothesis: does the rural OR for 2+ deaths (H5) change when restricted to crashes with a recorded EMS time, and when log EMS response time is added? Sensitivity only, not the main model.
+Variables + filters: final model M3 formula; (a) all 35,057 model rows (2,275 events); (b) 14,325 rows with EMS_RESP_MIN (985 events; 20,732 missing = 59.1%); (c) = (b) + np.log1p(EMS_RESP_MIN); 51 state clusters in (a)
+Method + why: logistic regression with cluster-robust SE by STATE (same as T11); the same formula is fit on the full and the EMS subsample so the sample change and the EMS adjustment are separated; OR for 10 vs 5 min = exp(b x (log1p(10) - log1p(5))), CI by scaling the coefficient CI
+Assumption checks: ST_CASE unique in both files and merge keeps 35,057 rows; model (a) reproduces T11 M3 (OR 1.416); all three models converged
+Key result: rural OR (a) 1.416 [1.288, 1.558], p = 7.2e-13; (b) 1.427 [1.276, 1.596], p = 4.7e-10; (c) 1.419 [1.263, 1.595], p = 4.2e-09. log1p EMS OR per 1-unit log = 1.015 [0.926, 1.112], p = 0.751; implied OR 10 vs 5 min = 1.009 [0.955, 1.066]
+Plain-language meaning: among crashes with a recorded time, the rural odds ratio stays about 1.4 whether or not response time is in the model, and response time itself shows no clear association with 2+ deaths (association, not causation)
+Figures/tables: none (table outputs/model/ems_sensitivity.csv)
+Limitation / failure: 59% of EMS times are missing, more often in urban crashes (62% vs 55%), so the subsample is not random (rural share 44.6% vs 40.1% in all rows); EMS response may be a mediator between rurality and deaths, so adjusting for it can mask part of the rural effect; severity given a fatal crash only.
