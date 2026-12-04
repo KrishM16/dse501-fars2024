@@ -1,0 +1,78 @@
+HYPOTHESIS SECTION AUDIT (T13) - sections audited against saved outputs; sections NOT modified
+Note: no section is required to state a final reject/fail decision, because the confirmatory decision
+is made after Holm correction in T13; each section's direction and raw p were checked instead.
+
+==== report/sections/T5.md (H1) : PASS ====
+Numbers traced to outputs: 19/19
+
+==== report/sections/T9.md (H2) : PASS ====
+Numbers traced to outputs: 22/22
+
+==== report/sections/T10.md (H3) : ISSUE ====
+Numbers traced to outputs: 14/14
+  [MINOR 1] file: report/sections/T10.md
+      problem: no explicit association-not-causation statement
+      conflicting/source output: spec section 7
+      recommended correction: Add 'association, not causation'.
+  [MINOR 2] file: report/sections/T10.md
+      problem: Primary result direction not stated: text gives the 5.22%-6.87% range but never says the LOWEST share is Dark-Lit (5.22%) and that Dark-Unlit (6.87%) is essentially equal to Daylight (6.85%); readers may assume darkness is linked to higher severity.
+      conflicting/source output: h3_rates.csv (All: Daylight 6.85, Dark-Unlit 6.87, Dark-Lit 5.22, Dawn/Dusk 6.48); h3_result.csv pairwise Dark-Lit vs Daylight is the only Holm-significant pair
+      recommended correction: Add: 'The association reflects a lower 2+ death share in Dark-Lit crashes (5.22%) than in Daylight (6.85%); Dark-Unlit (6.87%) did not differ from Daylight.'
+  [MINOR 3] file: report/sections/T10.md
+      problem: Adjusted LR result reported but not interpreted (LR = 2.19, p = 0.535 means the LIGHT association is not detectable after adjusting for RURAL).
+      conflicting/source output: h3_result.csv (Likelihood-ratio test for LIGHT adjusted for RURAL, p = 0.5346); h3_rates.csv (Dark-Lit: Urban n 7,347 vs Rural n 601)
+      recommended correction: Add: 'After adjusting for rural location, lighting was no longer associated with 2+ deaths (LR p = 0.535), consistent with Dark-Lit crashes being mostly urban.'
+  [MINOR 4] file: report/sections/T10.md
+      problem: Wording 'this is descriptive, not an adjusted causal comparison' implies that an adjusted comparison would be causal.
+      conflicting/source output: report/analysis_spec.md section 7 item 3
+      recommended correction: Replace with 'this is descriptive and unadjusted; all results are associations, not causal effects.'
+  [MINOR 5] file: report/sections/T10.md
+      problem: Exclusions not stated (708 crashes with unknown LIGHT; only the final n 35,589 is given).
+      conflicting/source output: h3_result.csv n = 35589; README T10 registry (708 excluded)
+      recommended correction: Add '708 crashes with unknown lighting were excluded.'
+  [MINOR 6] file: report/sections/T10.md
+      problem: No H0/Ha stated and no section heading/structure, unlike the other hypothesis sections.
+      conflicting/source output: report/analysis_spec.md H3
+      recommended correction: Add '## H3 - Lighting' heading and H0/Ha sentence.
+  [MINOR 7] file: report/sections/T10.md
+      problem: Figure h3_light_by_area.png has no companion CSV with the plotted data (project rule 4).
+      conflicting/source output: outputs/figures/ (h3_light_by_area.csv absent)
+      recommended correction: Have 06_h3_lighting.py save outputs/figures/h3_light_by_area.csv.
+
+==== report/sections/T7.md (H4) : ISSUE ====
+Numbers traced to outputs: 16/16
+  [MINOR 1] file: report/sections/T7.md
+      problem: Welch p reported as 'p = 2e-249' (1 significant figure); saved value is 2.27e-249 (README registry uses 2.3e-249).
+      conflicting/source output: h4_result.csv p_one_sided = 2.266e-249
+      recommended correction: Write 'p = 2.3e-249'.
+  [MINOR 2] file: report/sections/T7.md
+      problem: Missingness chi-square reported as 'p = 2e-45'; saved value is 2.43e-45.
+      conflicting/source output: h4_missingness.csv p_value = 2.434e-45
+      recommended correction: Write 'chi-square(1) = 199.70, p = 2.4e-45'.
+  [MINOR 3] file: report/sections/T7.md
+      problem: Primary Welch test statistic and df not reported (t = 34.57, df = 11,361).
+      conflicting/source output: h4_result.csv statistic = 34.5685, df = 11361.46
+      recommended correction: Add 't = 34.57, df = 11,361'.
+  [MINOR 4] file: report/sections/T7.md
+      problem: Group means not reported although the primary test compares means (12.63 vs 7.39 min).
+      conflicting/source output: h4_descriptives.csv mean
+      recommended correction: Add 'mean 12.63 vs 7.39 min'.
+  [MINOR 5] file: report/sections/T7.md
+      problem: Required limitation missing: FARS contains fatal crashes only and no exposure/distance denominator.
+      conflicting/source output: report/analysis_spec.md section 7 items 1-2
+      recommended correction: Add 'FARS includes only fatal crashes and no exposure or distance data.'
+  [MINOR 6] file: report/sections/T7.md
+      problem: Upstream exclusion of response times > 180 min (46 crashes, frozen definition) not mentioned.
+      conflicting/source output: outputs/logs/cleaning_summary.txt (dropped as > 180 min = 46)
+      recommended correction: Add 'times over 180 min (46) were treated as missing'.
+  [MINOR 7] file: report/sections/T7.md
+      problem: No motive paragraph (spec requires motive for EMS stakeholders).
+      conflicting/source output: report/analysis_spec.md H4 Motive
+      recommended correction: Add one-sentence motive on rural EMS access planning.
+
+==== SUMMARY ====
+Total sections audited: 4
+Total PASS: 2
+Total ISSUE: 2
+Critical issues: 0
+Minor wording/formatting issues: 14
