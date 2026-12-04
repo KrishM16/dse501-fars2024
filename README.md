@@ -200,6 +200,18 @@ Key result: chi-square(3) = 27.04, p = 5.76e-06 (before H1-H4 Holm correction); 
 Plain-language meaning: lighting groups differed slightly in unadjusted severity share, but adding lighting to a rural-only logistic model did not improve fit.
 Figures/tables: outputs/figures/h3_light_by_area.png - "Rural 2+ death share was higher than urban in 4 of 4 lighting groups"; outputs/tables/h3_rates.csv contains Wilson 95% intervals.
 Limitation / failure: the primary test is unadjusted; the adjusted comparison uses only crashes with known AREA and includes state-clustered standard errors for adjusted odds ratios. FARS has no exposure denominator.
+### T13 - H1-H4 summary, Holm correction and audit
+Owner: Gauri Maid | Date done: 2026-12-03 | Script: src/08_hypothesis_summary.py | Command: python src/08_hypothesis_summary.py
+Input: outputs/tables/h1_result.csv, h2_result.csv, h3_result.csv, h4_result.csv, h1_rural_urban_table.csv, h2_tables.csv, h3_rates.csv, h4_descriptives.csv, h4_missingness.csv; report/sections/T5.md, T9.md, T10.md, T7.md (audited, not modified)                Output: outputs/tables/hypothesis_summary.csv, outputs/figures/hypothesis_effects.png (+ .csv), outputs/logs/hypothesis_audit.txt, outputs/logs/hypothesis_summary_log.txt, report/sections/T13.md
+Question / hypothesis: do the H1-H4 primary results survive family-wise error control (Holm, alpha 0.05)?
+Variables + filters: one primary row per hypothesis - H1 "(primary)" one-sided z (p_one_sided); H2 "(primary)" one-sided z (p_one_sided); H3 primary=True Pearson chi-square LIGHT x MULTI_FATAL (p_value); H4 "(primary" one-sided Welch t (p_one_sided; Mann-Whitney not used); no companion/secondary/sensitivity rows entered Holm
+Method + why: statsmodels multipletests(method="holm") on full-precision raw p from the saved CSVs; verified by manual step-down (alpha/4, /3, /2, /1) - decisions and adjusted p agree exactly
+Assumption checks: exactly one primary row per H PASS; raw p finite in [0, 1] PASS; family size 4 PASS; plotted CIs contain estimates PASS
+Key result: Holm order H4 (raw 2.27e-249, thr 0.0125, adj 9.07e-249), H2 (6.53e-92, 0.0167, 1.96e-91), H1 (1.98e-33, 0.025, 3.96e-33), H3 (5.76e-06, 0.05, 5.76e-06) - all four reject H0. Effects: H1 RD 3.17 pp [2.64, 3.72]; H2 night-share diff 11.38 pp [10.29, 12.46]; H3 Cramer's V 0.028 (Dark-Lit lowest 5.22%); H4 mean diff 5.24 min [4.94, 5.54]
+Plain-language meaning: all four associations remain after multiple-testing control, but H3 is very small and reflects lower severity in Dark-Lit crashes; associations, not causation
+Figures/tables: hypothesis_effects.png - "All four H1-H4 associations remained statistically significant after Holm correction, but they are measured on different scales and differ in practical size" (four panels, separate scales)
+Audit: T5 PASS, T9 PASS, T10 ISSUE (7 minor), T7 ISSUE (7 minor), 0 critical - details in outputs/logs/hypothesis_audit.txt; sections not edited
+Limitation / failure: H1-H4 are bivariate and ignore state clustering (p-values may be too small); H4 covers only crashes with recorded EMS time (59.4% missing); FARS is fatal-crash-only with no exposure; H5 handles adjustment
 ### T15 - Model performance, calibration, and failure analysis
 Owner: Rahel Abreham | Date done: 2026-12-03 | Script: src/11_evaluation.py | Command: python src/11_evaluation.py
 Input: outputs/model/model_data.csv, outputs/model/final_model_formula.txt                Output: outputs/tables/performance.csv, performance_by_fold.csv, oof_predictions.csv, confusion_matrices.csv, failure_analysis.csv, calibration_summary.csv, calibration_deciles.csv, false_negative_profiles.csv; outputs/figures/eval_roc_pr.png, eval_calibration.png, eval_confusion.png; report/sections/T15.md

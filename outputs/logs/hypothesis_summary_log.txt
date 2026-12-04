@@ -1,0 +1,85 @@
+================ FILES READ ================
+Read: outputs/tables/h1_result.csv
+Read: outputs/tables/h2_result.csv
+Read: outputs/tables/h3_result.csv
+Read: outputs/tables/h4_result.csv
+Read: outputs/tables/h1_rural_urban_table.csv
+Read: outputs/tables/h2_tables.csv
+Read: outputs/tables/h3_rates.csv
+Read: outputs/tables/h4_descriptives.csv
+Read: outputs/tables/h4_missingness.csv
+Read: report/sections/T5.md
+Read: report/sections/T9.md
+Read: report/sections/T10.md
+Read: report/sections/T7.md
+
+================ PART A - PRIMARY TEST PER HYPOTHESIS ================
+Check: H1: exactly one row with '(primary)' in test name                      PASS
+Check: H2: exactly one row with '(primary)' in test name                      PASS
+Check: H3: 'primary' column exists                                            PASS
+Check: H3: exactly one row with primary == True                               PASS
+Check: H4: exactly one row with '(primary' in test name                       PASS
+Check: H4: primary row p_one_sided is populated                               PASS
+Check: H1: selected test matches expected concept                             PASS
+Check: H1: selected test is not secondary/sensitivity/supporting/companion    PASS
+Check: H1: raw p finite and in [0, 1]                                         PASS
+H1 selected -> test = 'Two-proportion z-test, pooled SE, one-sided Rural > Urban (primary)' | p column = p_one_sided | raw p = 1.981462581106131e-33
+Check: H2: selected test matches expected concept                             PASS
+Check: H2: selected test is not secondary/sensitivity/supporting/companion    PASS
+Check: H2: raw p finite and in [0, 1]                                         PASS
+H2 selected -> test = 'Two-proportion z-test, pooled SE, one-sided Weekend > Weekday night share (primary)' | p column = p_one_sided | raw p = 6.529592551330678e-92
+Check: H3: selected test matches expected concept                             PASS
+Check: H3: selected test is not secondary/sensitivity/supporting/companion    PASS
+Check: H3: raw p finite and in [0, 1]                                         PASS
+H3 selected -> test = 'Pearson chi-square LIGHT x MULTI_FATAL (primary)' | p column = p_value | raw p = 5.761826475860701e-06
+Check: H4: selected test matches expected concept                             PASS
+Check: H4: selected test is not secondary/sensitivity/supporting/companion    PASS
+Check: H4: raw p finite and in [0, 1]                                         PASS
+H4 selected -> test = 'Welch two-sample t-test, one-sided Rural > Urban (primary; mean in minutes)' | p column = p_one_sided | raw p = 2.266328526109302e-249
+
+================ PART B - HOLM (family H1-H4, alpha 0.05) ================
+Check: Holm family has exactly four hypotheses                                PASS
+step hyp  raw p                     threshold         adjusted p                decision
+1    H4   2.266328526109302e-249    alpha/4=0.01250   9.065314104437208e-249    reject H0
+2    H2   6.529592551330678e-92     alpha/3=0.01667   1.9588777653992036e-91    reject H0
+3    H1   1.981462581106131e-33     alpha/2=0.02500   3.962925162212262e-33     reject H0
+4    H3   5.761826475860701e-06     alpha/1=0.05000   5.761826475860701e-06     reject H0
+Check: Manual step-down decisions agree exactly with statsmodels Holm         PASS
+Check: Manual adjusted p-values agree with statsmodels Holm (rel tol 1e-12)   PASS
+
+================ PART C - EFFECT SIZES ================
+H1: risk difference Rural - Urban (Newcombe CI) = 0.0317329 [0.0263756, 0.0371876] | raw p = 1.981e-33 | Holm p = 3.963e-33 | reject H0
+    Rural 8.37% [7.93, 8.83] vs Urban 5.20% [4.91, 5.50]; RR 1.61 [1.49, 1.74]; Cramer's V 0.063
+H2: night share difference Weekend - Weekday (Newcombe CI) = 0.113782 [0.102935, 0.124567] | raw p = 6.530e-92 | Holm p = 1.959e-91 | reject H0
+    Night share Weekend 61.62% [60.73, 62.49] vs Weekday 50.24% [49.61, 50.87]; ratio 1.23 [1.20, 1.25]; Cramer's V 0.107
+H3: Cramer's V = 0.0275666 [nan, nan] | raw p = 5.762e-06 | Holm p = 5.762e-06 | reject H0
+    MULTI_FATAL % by LIGHT: Daylight 6.85 [6.47, 7.24]; Dark-Unlit 6.87 [6.38, 7.39]; Dark-Lit 5.22 [4.75, 5.73]; Dawn/Dusk 6.48 [5.37, 7.80]; LIGHT adjusted for RURAL: LR(3) = 2.19, p = 0.535
+H4: mean difference Rural - Urban (min; Welch CI) = 5.24196 [4.94472, 5.5392] | raw p = 2.266e-249 | Holm p = 9.065e-249 | reject H0
+    Mean Rural 12.63 vs Urban 7.39 min; median 10 vs 6 min (median diff 4, bootstrap CI [4, 4]); Mann-Whitney supporting, rank-biserial r = 0.44
+
+================ PART D - AUDIT OF T5, T9, T10, T7 ================
+Audit T5: PASS (critical 0, minor 0)
+Audit T9: PASS (critical 0, minor 0)
+Audit T10: ISSUE (critical 0, minor 7)
+Audit T7: ISSUE (critical 0, minor 7)
+Audit totals: PASS 2, ISSUE 2, critical 0, minor 14
+
+================ PART E - SUMMARY FIGURE ================
+Figure suptitle: All four H1-H4 associations remained statistically significant after Holm correction, but they are measured on different scales and differ in practical size
+Panel: H1: Rural fatal crashes more often killed 2+ people (8.4% vs 5.2%).
+Panel: H2: Weekend fatal crashes were more often at night (61.6% vs 50.2%).
+Panel: H3: The 2+ death share was lowest in Dark-Lit crashes (5.2% vs 6.5-6.9%).
+Panel: H4: Rural EMS arrival took longer on average (12.6 vs 7.4 min).
+Check: Every plotted CI contains its estimate (ci_low <= estimate <= ci_high) PASS
+
+================ QUALITY CHECKS ================
+Check: H4 primary is Welch, not Mann-Whitney                                  PASS
+Check: H3 primary is the primary=True chi-square row                          PASS
+Check: No secondary/sensitivity/supporting row entered Holm                   PASS
+Check: Holm p-values were taken from saved CSV values (exact match)           PASS
+outputs/tables/hypothesis_summary.csv exists = True
+outputs/figures/hypothesis_effects.png exists = True
+outputs/figures/hypothesis_effects.csv exists = True
+outputs/logs/hypothesis_audit.txt exists = True
+Check: All T13 output files exist                                             PASS
+outputs/logs/hypothesis_summary_log.txt
