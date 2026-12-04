@@ -188,3 +188,15 @@ Key result: P(2+ deaths) A rural 0.0060 [0.0045, 0.0080], urban 0.0042 [0.0032, 
 Plain-language meaning: out of 100 fatal head-on crashes at night on an unlit road with three occupants, about 28 kill two or more people in rural areas vs about 21 in urban areas; across all crashes, rural location adds about 2 percentage points (association, not causation).
 Figures/tables: prediction_profiles_ci.png - A rural night head-on crash has about a 28% chance (95% CI 25 to 31%) of killing two or more people, vs 21% for the same crash in an urban area
 Limitation / failure: probabilities are conditional on the crash already being fatal; profile C rural rests on only 22 real crashes; the model omits speed, seat belt use and vehicle size.
+
+### T10 - H3 Lighting and severity
+Owner: Rahel Abreham | Date done: 2026-12-03 | Script: src/06_h3_lighting.py | Command: python src/06_h3_lighting.py
+Input: data/processed/fars_clean.csv                Output: outputs/tables/h3_result.csv, outputs/tables/h3_rates.csv, outputs/figures/h3_light_by_area.png, report/sections/T10.md
+Question / hypothesis: H0: MULTI_FATAL rate is equal across LIGHT levels; Ha: at least one level differs
+Variables + filters: FATALS, MULTI_FATAL, LIGHT; 708 rows excluded for missing LIGHT; primary n = 35,589; adjusted RURAL model n = 35,297
+Method + why: primary Pearson chi-square LIGHT x MULTI_FATAL; pairwise 2x2 chi-square vs Daylight with Holm correction; ANOVA/Welch/Kruskal retained for continuity; rural-adjusted logistic LR test
+Assumption checks: 93.53% of known-LIGHT crashes had one death; median Levene F = 8.60, p = 1.06e-05; minimum primary expected count = 102.89; all expected counts > 5
+Key result: chi-square(3) = 27.04, p = 5.76e-06 (before H1-H4 Holm correction); Cramer's V = 0.0276; adjusted LIGHT LR(3) = 2.19, p = 0.535
+Plain-language meaning: lighting groups differed slightly in unadjusted severity share, but adding lighting to a rural-only logistic model did not improve fit.
+Figures/tables: outputs/figures/h3_light_by_area.png - "Rural 2+ death share was higher than urban in 4 of 4 lighting groups"; outputs/tables/h3_rates.csv contains Wilson 95% intervals.
+Limitation / failure: the primary test is unadjusted; the adjusted comparison uses only crashes with known AREA and includes state-clustered standard errors for adjusted odds ratios. FARS has no exposure denominator.
