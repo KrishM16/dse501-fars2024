@@ -1,0 +1,37 @@
+panel,label,metric,estimate,ci_low,ci_high,n_support,source_file,ci_method,panel_title
+1,M1 unadjusted,rural odds ratio,1.6735734025068678,1.536753845440554,1.8225742150496924,35057,outputs/model/rural_or_by_model.csv,cluster-robust (STATE) 95% CI,"Rural fatal crashes kept about 1.4 times the odds of 2+ deaths
+after adjustment and in both EMS sensitivity models"
+1,"M2 + crash type, light, timing",rural odds ratio,1.620237357980977,1.4881979979204507,1.763991820890422,35057,outputs/model/rural_or_by_model.csv,cluster-robust (STATE) 95% CI,"Rural fatal crashes kept about 1.4 times the odds of 2+ deaths
+after adjustment and in both EMS sensitivity models"
+1,"M3 final (+ occupants, non-occupants)",rural odds ratio,1.4163501706958206,1.2878866145939887,1.5576276539394693,35057,outputs/model/rural_or_by_model.csv,cluster-robust (STATE) 95% CI,"Rural fatal crashes kept about 1.4 times the odds of 2+ deaths
+after adjustment and in both EMS sensitivity models"
+1,"M3, EMS-recorded subsample",rural odds ratio,1.427324091612333,1.2761836393465436,1.5963643473286702,14325,outputs/model/ems_sensitivity.csv,cluster-robust (STATE) 95% CI,"Rural fatal crashes kept about 1.4 times the odds of 2+ deaths
+after adjustment and in both EMS sensitivity models"
+1,M3 + log EMS time (sensitivity),rural odds ratio,1.4193045735521532,1.2628298131509632,1.5951678140063419,14325,outputs/model/ems_sensitivity.csv,cluster-robust (STATE) 95% CI,"Rural fatal crashes kept about 1.4 times the odds of 2+ deaths
+after adjustment and in both EMS sensitivity models"
+2,A Rural,predicted P(2+ deaths) %,0.600427881038241,0.4519111611319582,0.7973623954490335,1422,outputs/tables/prediction_profiles.csv,delta-method 95% CI (cluster-robust),"Absolute rural-urban gaps depend on the crash profile:
++6.4 pp for head-on weekend-night crashes (27.9% vs 21.5%);
+below 1% in both areas for single-vehicle daytime crashes"
+2,A Urban,predicted P(2+ deaths) %,0.4246757142919731,0.3169154110073673,0.568868497436604,874,outputs/tables/prediction_profiles.csv,delta-method 95% CI (cluster-robust),"Absolute rural-urban gaps depend on the crash profile:
++6.4 pp for head-on weekend-night crashes (27.9% vs 21.5%);
+below 1% in both areas for single-vehicle daytime crashes"
+2,B Rural,predicted P(2+ deaths) %,27.898893180578778,24.817105538274024,31.204539652211327,75,outputs/tables/prediction_profiles.csv,delta-method 95% CI (cluster-robust),"Absolute rural-urban gaps depend on the crash profile:
++6.4 pp for head-on weekend-night crashes (27.9% vs 21.5%);
+below 1% in both areas for single-vehicle daytime crashes"
+2,B Urban,predicted P(2+ deaths) %,21.457500106319312,18.155203948342717,25.175693630110306,27,outputs/tables/prediction_profiles.csv,delta-method 95% CI (cluster-robust),"Absolute rural-urban gaps depend on the crash profile:
++6.4 pp for head-on weekend-night crashes (27.9% vs 21.5%);
+below 1% in both areas for single-vehicle daytime crashes"
+2,C Rural,predicted P(2+ deaths) %,4.949524603927644,4.116113415745741,5.941225043527481,22,outputs/tables/prediction_profiles.csv,delta-method 95% CI (cluster-robust),"Absolute rural-urban gaps depend on the crash profile:
++6.4 pp for head-on weekend-night crashes (27.9% vs 21.5%);
+below 1% in both areas for single-vehicle daytime crashes"
+2,C Urban,predicted P(2+ deaths) %,3.546158035139247,2.9752951295501657,4.2217851418556585,313,outputs/tables/prediction_profiles.csv,delta-method 95% CI (cluster-robust),"Absolute rural-urban gaps depend on the crash profile:
++6.4 pp for head-on weekend-night crashes (27.9% vs 21.5%);
+below 1% in both areas for single-vehicle daytime crashes"
+3,Threshold 0.5 | sensitivity,sensitivity %,0.3956043956043956,0.20826985072686247,0.7501758865205692,2275,outputs/tables/confusion_matrices.csv,Wilson 95% CI derived from saved counts,"At the default 0.5 threshold the model finds 0.4% of multi-fatality crashes;
+a 0.097 threshold finds 70% but flags 21% of single-fatality crashes"
+3,Threshold 0.5 | specificity,specificity %,99.94204136416326,99.90948882793381,99.9628906597995,32782,outputs/tables/confusion_matrices.csv,Wilson 95% CI derived from saved counts,"At the default 0.5 threshold the model finds 0.4% of multi-fatality crashes;
+a 0.097 threshold finds 70% but flags 21% of single-fatality crashes"
+3,Threshold 0.097 | sensitivity,sensitivity %,69.93406593406593,68.01749926943332,71.78342661285139,2275,outputs/tables/confusion_matrices.csv,Wilson 95% CI derived from saved counts,"At the default 0.5 threshold the model finds 0.4% of multi-fatality crashes;
+a 0.097 threshold finds 70% but flags 21% of single-fatality crashes"
+3,Threshold 0.097 | specificity,specificity %,78.82374473796595,78.37811459973744,79.2626204222264,32782,outputs/tables/confusion_matrices.csv,Wilson 95% CI derived from saved counts,"At the default 0.5 threshold the model finds 0.4% of multi-fatality crashes;
+a 0.097 threshold finds 70% but flags 21% of single-fatality crashes"
