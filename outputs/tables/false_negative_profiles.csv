@@ -1,0 +1,87 @@
+AREA,LIGHT,OCC_GRP,COLL,NONOCC_INV,n,share_of_false_negatives_pct
+Rural,Daylight,2,No MV collision,0,74,10.818713450292398
+Urban,Daylight,3,Angle,0,68,9.941520467836257
+Urban,Dark-Lit,2,No MV collision,0,52,7.60233918128655
+Urban,Daylight,2,No MV collision,0,50,7.309941520467836
+Rural,Daylight,2,Head-on,0,39,5.701754385964913
+Urban,Dark-Unlit,2,No MV collision,0,29,4.239766081871345
+Urban,Dark-Lit,0-1,No MV collision,1,22,3.216374269005848
+Urban,Dark-Lit,3,Angle,0,21,3.0701754385964914
+Urban,Dark-Unlit,2,Head-on,0,20,2.9239766081871346
+Urban,Daylight,2,Head-on,0,20,2.9239766081871346
+Urban,Dark-Lit,2,Head-on,0,18,2.6315789473684212
+Urban,Daylight,0-1,No MV collision,1,15,2.192982456140351
+Urban,Daylight,4-5,Rear-end,0,15,2.192982456140351
+Urban,Dark-Unlit,0-1,No MV collision,1,12,1.7543859649122806
+Urban,Dark-Unlit,3,Angle,0,12,1.7543859649122806
+Rural,Daylight,3,Rear-end,0,11,1.608187134502924
+Rural,Daylight,2,Angle,0,10,1.4619883040935673
+Urban,Dark-Lit,2,Angle,0,10,1.4619883040935673
+Urban,Dark-Lit,3,Rear-end,0,9,1.3157894736842106
+Urban,Dark-Unlit,2,No MV collision,1,9,1.3157894736842106
+Urban,Daylight,2,Angle,0,9,1.3157894736842106
+Rural,Dark-Unlit,0-1,No MV collision,1,8,1.1695906432748537
+Urban,Daylight,4-5,Sideswipe/Other,0,8,1.1695906432748537
+Rural,Dawn/Dusk,2,No MV collision,0,7,1.023391812865497
+Rural,Daylight,3,Sideswipe/Other,0,7,1.023391812865497
+Urban,Daylight,3,Rear-end,0,7,1.023391812865497
+Urban,Dark-Lit,2,No MV collision,1,6,0.8771929824561403
+Rural,Daylight,0-1,No MV collision,1,5,0.7309941520467836
+Urban,Daylight,2,No MV collision,1,5,0.7309941520467836
+Urban,Daylight,3,Sideswipe/Other,0,5,0.7309941520467836
+Urban,Daylight,4-5,Angle,0,5,0.7309941520467836
+Rural,Dark-Unlit,2,No MV collision,1,4,0.5847953216374269
+Urban,Dawn/Dusk,2,No MV collision,0,4,0.5847953216374269
+Rural,Dark-Unlit,2,Angle,0,3,0.43859649122807015
+Rural,Dark-Unlit,2,No MV collision,0,3,0.43859649122807015
+Rural,Dark-Unlit,3,No MV collision,1,3,0.43859649122807015
+Rural,Dark-Unlit,3,Rear-end,0,3,0.43859649122807015
+Rural,Daylight,2,No MV collision,1,3,0.43859649122807015
+Rural,Daylight,3,Angle,0,3,0.43859649122807015
+Urban,Dark-Lit,4-5,Rear-end,0,3,0.43859649122807015
+Urban,Dark-Lit,4-5,Sideswipe/Other,0,3,0.43859649122807015
+Urban,Dark-Unlit,2,Angle,0,3,0.43859649122807015
+Urban,Dark-Unlit,3,Rear-end,0,3,0.43859649122807015
+Urban,Dawn/Dusk,0-1,No MV collision,1,3,0.43859649122807015
+Urban,Dawn/Dusk,2,Head-on,0,3,0.43859649122807015
+Urban,Daylight,3,No MV collision,0,3,0.43859649122807015
+Rural,Dawn/Dusk,2,Head-on,0,2,0.29239766081871343
+Urban,Dark-Lit,2,Rear-end,0,2,0.29239766081871343
+Urban,Dark-Lit,2,Rear-end,1,2,0.29239766081871343
+Urban,Dark-Lit,4-5,Rear-end,1,2,0.29239766081871343
+Urban,Dark-Unlit,2,Rear-end,0,2,0.29239766081871343
+Urban,Dark-Unlit,3,No MV collision,1,2,0.29239766081871343
+Urban,Dark-Unlit,3,Sideswipe/Other,0,2,0.29239766081871343
+Urban,Dark-Unlit,4-5,No MV collision,1,2,0.29239766081871343
+Urban,Daylight,6+,Rear-end,1,2,0.29239766081871343
+Rural,Dark-Lit,0-1,No MV collision,1,1,0.14619883040935672
+Rural,Dark-Lit,2,Angle,0,1,0.14619883040935672
+Rural,Dark-Lit,2,Head-on,0,1,0.14619883040935672
+Rural,Dark-Unlit,0-1,Angle,1,1,0.14619883040935672
+Rural,Dark-Unlit,2,Rear-end,1,1,0.14619883040935672
+Rural,Dark-Unlit,3,Rear-end,1,1,0.14619883040935672
+Rural,Dark-Unlit,3,Sideswipe/Other,0,1,0.14619883040935672
+Rural,Dawn/Dusk,2,Angle,0,1,0.14619883040935672
+Rural,Dawn/Dusk,2,Sideswipe/Other,0,1,0.14619883040935672
+Rural,Dawn/Dusk,3,No MV collision,1,1,0.14619883040935672
+Rural,Dawn/Dusk,3,Rear-end,0,1,0.14619883040935672
+Rural,Dawn/Dusk,3,Sideswipe/Other,0,1,0.14619883040935672
+Rural,Daylight,2,Rear-end,0,1,0.14619883040935672
+Urban,Dark-Lit,3,No MV collision,1,1,0.14619883040935672
+Urban,Dark-Lit,3,Rear-end,1,1,0.14619883040935672
+Urban,Dark-Lit,3,Sideswipe/Other,0,1,0.14619883040935672
+Urban,Dark-Lit,4-5,Angle,1,1,0.14619883040935672
+Urban,Dark-Lit,6+,Angle,1,1,0.14619883040935672
+Urban,Dark-Lit,6+,Rear-end,1,1,0.14619883040935672
+Urban,Dark-Unlit,3,Rear-end,1,1,0.14619883040935672
+Urban,Dark-Unlit,4-5,Rear-end,0,1,0.14619883040935672
+Urban,Dark-Unlit,4-5,Sideswipe/Other,0,1,0.14619883040935672
+Urban,Dawn/Dusk,3,Angle,0,1,0.14619883040935672
+Urban,Dawn/Dusk,3,Rear-end,0,1,0.14619883040935672
+Urban,Dawn/Dusk,4-5,Rear-end,0,1,0.14619883040935672
+Urban,Daylight,2,Rear-end,0,1,0.14619883040935672
+Urban,Daylight,2,Sideswipe/Other,0,1,0.14619883040935672
+Urban,Daylight,3,No MV collision,1,1,0.14619883040935672
+Urban,Daylight,4-5,Angle,1,1,0.14619883040935672
+Urban,Daylight,4-5,No MV collision,1,1,0.14619883040935672
+Urban,Daylight,6+,Sideswipe/Other,1,1,0.14619883040935672
