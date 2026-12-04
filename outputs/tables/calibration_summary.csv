@@ -1,0 +1,2 @@
+model,method,intercept,slope,n,folds,seed
+Final,logistic recalibration of OOF logit probabilities,-0.02721482006913379,0.9863365834330877,35057,5,501
