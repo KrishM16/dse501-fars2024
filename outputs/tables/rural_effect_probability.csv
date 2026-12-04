@@ -1,0 +1,4 @@
+method,effect_pp,ci_low_pp,ci_high_pp,n_boot_used,seed
+"get_margeff (discrete change, delta method, cluster-robust cov)",1.9000373107858908,1.3930889054989226,2.4069857160728585,,
+"counterfactual average, cluster bootstrap by STATE (500 resamples, percentile CI)",1.9000373107859811,1.3879463008003352,2.4462102012870104,500.0,501.0
+reference: average predicted probability if all urban (%),5.6528223157699165,,,,

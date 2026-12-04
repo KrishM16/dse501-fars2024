@@ -1,0 +1,32 @@
+Final model formula: MULTI_FATAL ~ RURAL + C(VEH_GRP, Treatment('1')) + C(LIGHT, Treatment('Daylight')) + WEEKEND * NIGHT + C(COLL, Treatment('No MV collision')) + C(OCC_GRP, Treatment('0-1')) + NONOCC_INV
+Covariance type: cluster   n = 35057   model rows = 35057
+
+--- Real crashes matching each profile (need >= 20) ---
+Profile A Rural: n =  1422  (observed 2+ death crashes = 0)
+Profile A Urban: n =   874  (observed 2+ death crashes = 0)
+Profile B Rural: n =    75  (observed 2+ death crashes = 18)
+Profile B Urban: n =    27  (observed 2+ death crashes = 2)
+Profile C Rural: n =    22  (observed 2+ death crashes = 1)
+Profile C Urban: n =   313  (observed 2+ death crashes = 6)
+
+--- Predicted P(2+ deaths) with 95% CI (cluster-robust) ---
+Profile A Rural: p = 0.0060 [0.0045, 0.0080]  -> out of 100 crashes like this, about 0.6 would kill 2+ people (95% CI 0.5 to 0.8)
+Profile A Urban: p = 0.0042 [0.0032, 0.0057]  -> out of 100 crashes like this, about 0.4 would kill 2+ people (95% CI 0.3 to 0.6)
+Profile B Rural: p = 0.2790 [0.2482, 0.3120]  -> out of 100 crashes like this, about 27.9 would kill 2+ people (95% CI 24.8 to 31.2)
+Profile B Urban: p = 0.2146 [0.1816, 0.2518]  -> out of 100 crashes like this, about 21.5 would kill 2+ people (95% CI 18.2 to 25.2)
+Profile C Rural: p = 0.0495 [0.0412, 0.0594]  -> out of 100 crashes like this, about 4.9 would kill 2+ people (95% CI 4.1 to 5.9)
+Profile C Urban: p = 0.0355 [0.0298, 0.0422]  -> out of 100 crashes like this, about 3.5 would kill 2+ people (95% CI 3.0 to 4.2)
+
+--- Rural minus urban, same profile (delta method) ---
+Profile A: +0.18 pp [+0.11, +0.24]  (rural/urban = 1.41)
+Profile B: +6.44 pp [+4.91, +7.97]  (rural/urban = 1.30)
+Profile C: +1.40 pp [+0.93, +1.88]  (rural/urban = 1.40)
+
+--- Average marginal effect of RURAL (get_margeff, dummy=True, cluster cov) ---
+AME = 1.90 pp  95% CI [1.39, 2.41]  p = 2.04e-13
+Counterfactual average (everyone rural - everyone urban) = 1.90 pp
+Cluster bootstrap by STATE: 500 of 500 resamples used (0 failed), 95% percentile CI [1.39, 2.45] pp, bootstrap SE = 0.26 pp
+Average predicted P(2+ deaths) if every crash were urban = 5.65%, if every crash were rural = 7.55%
+
+Figure title: A rural night head-on crash has about a 28% chance (95% CI 25 to 31%) of killing two or more people, vs 21% for the same crash in an urban area
+Saved outputs/tables/prediction_profiles.csv, outputs/tables/prediction_profile_diffs.csv, outputs/tables/rural_effect_probability.csv, outputs/figures/prediction_profiles_ci.png, outputs/figures/prediction_profiles_ci.csv
