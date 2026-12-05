@@ -1,0 +1,108 @@
+================ SOURCE FILES ================
+Read: outputs/tables/hypothesis_summary.csv
+Read: outputs/tables/h1_rural_urban_table.csv
+Read: outputs/tables/h2_tables.csv
+Read: outputs/tables/h3_rates.csv
+Read: outputs/tables/h3_result.csv
+Read: outputs/tables/h4_missingness.csv
+Read: outputs/tables/prediction_profiles.csv
+Read: outputs/tables/prediction_profile_diffs.csv
+Read: outputs/tables/rural_effect_probability.csv
+Read: outputs/tables/performance.csv
+Read: outputs/tables/confusion_matrices.csv
+Read: outputs/tables/calibration_summary.csv
+Read: outputs/tables/calibration_deciles.csv
+Read: outputs/tables/failure_analysis.csv
+Read: outputs/tables/false_negative_profiles.csv
+Read: outputs/model/rural_or_by_model.csv
+Read: outputs/model/ems_sensitivity.csv
+Read: outputs/model/model_comparison.csv
+Read: outputs/model/final_model_formula.txt
+
+================ EXTRACTED VALUES + CONSISTENCY ================
+Check: Final model formula equals M3 formula in model_comparison.csv            PASS
+Check: Final model selected by rule: M4 BIC > M3 BIC (M3 kept)                  PASS
+Check: Rural OR in rural_or_by_model (M3) matches ems_sensitivity (a)           PASS
+Check: H1-H4 all present in hypothesis_summary.csv                              PASS
+Final model: MULTI_FATAL ~ RURAL + C(VEH_GRP, Treatment('1')) + C(LIGHT, Treatment('Daylight')) + WEEKEND * NIGHT + C(COLL, Treatment('No MV collision')) + C(OCC_GRP, Treatment('0-1')) + NONOCC_INV
+Rural OR M1 1.6736 | M2 1.6202 | M3 1.4164 [1.2879, 1.5576]
+EMS: (a) 1.4164 (b) 1.4273 (c) 1.4193; OR 10 vs 5 min 1.0090 [0.9547, 1.0664] p = 0.7514
+Average rural effect 1.9000 pp [1.3931, 2.4070]; bootstrap [1.3879, 2.4462]; all-urban reference 5.6528%
+ROC-AUC OOF 0.8340 [0.8269, 0.8411]; PR-AUC OOF 0.2329 [0.2213, 0.2456]; prevalence 0.0649; majority accuracy 0.9351
+Threshold 0.5: TP 9 FN 2266 FP 19 sens 0.0040 spec 0.9994
+Threshold 0.0970: TP 1591 FN 684 FP 6942 sens 0.6993 spec 0.7882 prec 0.1865 NPV 0.9742
+Calibration intercept -0.0272, slope 0.9863
+  decile 1: observed 1.25% vs predicted 0.19%
+  decile 2: observed 0.66% vs predicted 0.29%
+  decile 3: observed 0.00% vs predicted 0.50%
+  decile 4: observed 0.00% vs predicted 0.67%
+  decile 5: observed 1.06% vs predicted 2.18%
+  decile 6: observed 1.63% vs predicted 4.08%
+  decile 7: observed 8.19% vs predicted 7.11%
+  decile 8: observed 12.13% vs predicted 9.64%
+  decile 9: observed 15.00% vs predicted 13.88%
+  decile 10: observed 24.99% vs predicted 26.37%
+Profile A Rural: n_matching 1422, observed events 0, p 0.60% [0.45, 0.80]
+Profile A Urban: n_matching 874, observed events 0, p 0.42% [0.32, 0.57]
+Profile B Rural: n_matching 75, observed events 18, p 27.90% [24.82, 31.20]
+Profile B Urban: n_matching 27, observed events 2, p 21.46% [18.16, 25.18]
+WARNING: Profile B Urban supported by only 27 matching crashes (2 observed multi-fatal)
+Profile C Rural: n_matching 22, observed events 1, p 4.95% [4.12, 5.94]
+WARNING: Profile C Rural supported by only 22 matching crashes (1 observed multi-fatal)
+Profile C Urban: n_matching 313, observed events 6, p 3.55% [2.98, 4.22]
+
+Failure patterns at the sensitivity-oriented threshold (failure_analysis.csv):
+  highest FN rate: OCC_GRP=0-1: 67/67 = 1.000
+  highest FN rate: NONOCC_INV=1: 120/127 = 0.945
+  highest FN rate: OCC_GRP=2: 397/566 = 0.701
+  highest FN rate: AREA=Urban: 486/1093 = 0.445
+  highest FP rate: OCC_GRP=6+: 1094/1108 = 0.987
+  highest FP rate: OCC_GRP=4-5: 2611/3023 = 0.864
+  highest FP rate: COLL=Head-on: 1998/3099 = 0.645
+Check: false_negative_profiles counts sum to the FN total at the sensitivity threshold PASS
+
+================ PART B - PRACTICAL IMPACT TABLE ================
+Check: Every practical-impact row has a source_file                             PASS
+[1] H1 rural vs urban severity: 3.173 [2.638, 3.719] percentage points
+[2] H2 weekend-night concentration: 11.38 [10.29, 12.46] percentage points
+[3] H3 lighting: 0.02757 [nan, nan] Cramer's V
+[4] H4 EMS response time: 5.242 [4.945, 5.539] minutes
+[5] H5 adjusted rural odds ratio (final model M3): 1.416 [1.288, 1.558] odds ratio
+[6] Average rural probability effect: 1.9 [1.393, 2.407] percentage points
+[7] Prediction profile B (head-on, 3 occupants, dark-unlit, weekend night): 6.441 [4.913, 7.97] percentage points
+[8] Model discrimination (out-of-fold): 0.834 [0.8269, 0.8411] ROC-AUC
+[9] Threshold trade-off: 0.6993 [nan, nan] sensitivity at threshold 0.097
+[10] EMS sensitivity (T16): 1.419 [1.263, 1.595] odds ratio (EMS-adjusted)
+[11] Calibration: 0.9863 [nan, nan] calibration slope
+
+================ PART F - FIGURE ================
+Panel title: Rural fatal crashes kept about 1.4 times the odds of 2+ deaths after adjustment and in both EMS sensitivity models
+Panel title: Absolute rural-urban gaps depend on the crash profile: +6.4 pp for head-on weekend-night crashes (27.9% vs 21.5%); below 1% in both areas for single-vehicle daytime crashes
+Panel title: At the default 0.5 threshold the model finds 0.4% of multi-fatality crashes; a 0.097 threshold finds 70% but flags 21% of single-fatality crashes
+Check: Every plotted CI contains its estimate                                   PASS
+
+================ PART I - VALIDATION OF report/sections/T18.md ================
+T18.md word count (incl. headings) = 630
+Numeric tokens checked: 78; untraced: none
+Check: Every number in T18.md is traceable to a saved output                    PASS
+Check: No unnegated causal wording                                              PASS
+Check: No statement that darkness increases severity                            PASS
+Check: Per-mile/trip or crash-risk mentions are all negated                     PASS
+Check: No claim of 'perfect' performance/calibration                            PASS
+Check: Accuracy only mentioned as misleading                                    PASS
+Check: EMS missingness stated                                                   PASS
+Check: Prediction-profile support mentioned                                     PASS
+Check: p-value not used as effect magnitude                                     PASS
+Check: Text states all four H1-H4 Holm decisions consistent with T13 (all reject) PASS
+Check: Word count within 500-700 (body + headings)                              PASS
+
+================ OUTPUT FILES ================
+outputs/tables/practical_impact_summary.csv exists = True
+outputs/figures/practical_impact.png exists = True
+outputs/figures/practical_impact.csv exists = True
+outputs/logs/practical_impact_log.txt
+No statistical model was fitted by this script (no statsmodels model/fit calls).
+
+Warnings (2):
+  - Profile B Urban supported by only 27 matching crashes (2 observed multi-fatal)
+  - Profile C Rural supported by only 22 matching crashes (1 observed multi-fatal)
