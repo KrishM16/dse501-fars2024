@@ -17,3 +17,4 @@ Sample change (a -> b): rural OR 1.416 -> 1.427
 EMS adjustment (b -> c): rural OR 1.427 -> 1.419
 
 Saved outputs\model\ems_sensitivity.csv
+Saved outputs\figures\ems_sensitivity_or.png and outputs\figures\ems_sensitivity_or.csv
