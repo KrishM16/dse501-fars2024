@@ -226,14 +226,14 @@ Limitation / failure: performance is evaluated only among fatal crashes and does
 
 ### T16 - EMS response-time sensitivity for H5
 Owner: Pragya Kumari | Date done: 2026-12-03 | Script: src/12_ems_sensitivity.py | Command: python src/12_ems_sensitivity.py (needs 09_logistic_model.py run first)
-Input: outputs/model/model_data.csv, outputs/model/final_model_formula.txt, data/processed/fars_clean.csv (EMS_RESP_MIN only, merged on ST_CASE)                Output: outputs/model/ems_sensitivity.csv, outputs/logs/ems_sensitivity_log.txt, report/sections/T16.md
+Input: outputs/model/model_data.csv, outputs/model/final_model_formula.txt, data/processed/fars_clean.csv (EMS_RESP_MIN only, merged on ST_CASE)                Output: outputs/model/ems_sensitivity.csv, outputs/figures/ems_sensitivity_or.png (+ .csv), outputs/logs/ems_sensitivity_log.txt, report/sections/T16.md
 Question / hypothesis: does the rural OR for 2+ deaths (H5) change when restricted to crashes with a recorded EMS time, and when log EMS response time is added? Sensitivity only, not the main model.
 Variables + filters: final model M3 formula; (a) all 35,057 model rows (2,275 events); (b) 14,325 rows with EMS_RESP_MIN (985 events; 20,732 missing = 59.1%); (c) = (b) + np.log1p(EMS_RESP_MIN); 51 state clusters in (a)
 Method + why: logistic regression with cluster-robust SE by STATE (same as T11); the same formula is fit on the full and the EMS subsample so the sample change and the EMS adjustment are separated; OR for 10 vs 5 min = exp(b x (log1p(10) - log1p(5))), CI by scaling the coefficient CI
 Assumption checks: ST_CASE unique in both files and merge keeps 35,057 rows; model (a) reproduces T11 M3 (OR 1.416); all three models converged
 Key result: rural OR (a) 1.416 [1.288, 1.558], p = 7.2e-13; (b) 1.427 [1.276, 1.596], p = 4.7e-10; (c) 1.419 [1.263, 1.595], p = 4.2e-09. log1p EMS OR per 1-unit log = 1.015 [0.926, 1.112], p = 0.751; implied OR 10 vs 5 min = 1.009 [0.955, 1.066]
 Plain-language meaning: among crashes with a recorded time, the rural odds ratio stays about 1.4 whether or not response time is in the model, and response time itself shows no clear association with 2+ deaths (association, not causation)
-Figures/tables: none (table outputs/model/ems_sensitivity.csv)
+Figures/tables: outputs/figures/ems_sensitivity_or.png (+ .csv) - "The rural odds ratio stayed at about 1.4 whether or not EMS response time was in the model"; table outputs/model/ems_sensitivity.csv
 Limitation / failure: 59% of EMS times are missing, more often in urban crashes (62% vs 55%), so the subsample is not random (rural share 44.6% vs 40.1% in all rows); EMS response may be a mediator between rurality and deaths, so adjusting for it can mask part of the rural effect; severity given a fatal crash only.
 
 ### T18 - Practical impact and uncertainty
